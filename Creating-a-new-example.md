@@ -1,0 +1,20 @@
+**Initialize the model object**
+
+**Create the mesh**
+
+`[mdl.NODE,mdl.ELEM] = regularMeshY(Lx, Ly, Nx, Ny);`
+
+**Set the type of the mesh elements**
+
+`mdl.type = 'ISOQ4';`
+
+**Create the material**
+
+A data structure containing the fields _porousMedia_, _liquidFluid_ and _gasFluid_ must be created, such as
+
+```matlab
+mdl.mat = struct( ...
+    'porousMedia', rock, ...
+    'liquidFluid', water, ...
+    'gasFluid', gas);
+```
