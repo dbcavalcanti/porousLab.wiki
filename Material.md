@@ -8,4 +8,4 @@ The object of the class **MaterialTwoPhaseFlow** is composed by:
 
 **Relative permeability**
 
-$\mathbf{k} = \frac{k_{r\pi}}{\mu_{\pi}}\mathbf{K}$
+
