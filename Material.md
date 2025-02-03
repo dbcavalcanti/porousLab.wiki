@@ -6,6 +6,22 @@ The object of the class **MaterialTwoPhaseFlow** is composed by:
 * **gasFluid**: object of the class Fluid that stores and computes the properties of the gas phase fluid
 * **porousMedia**: object of the class porousMedia that stores and computes the properties of the porous media
 
-**Relative permeability**
+### **Material Models**
+
+#### **Saturation Law**
+- Brooks and Corey
+- User-defined law (UMAT)
+- Liakopoulos
+
+#### **Liquid Relative Permeability**
+- Brooks and Corey
+- User-defined law (UMAT)
+- Liakopoulos
+- Polynomial
+
+#### **Gas Relative Permeability**
+- Brooks and Corey
+- User-defined law (UMAT)
+- Polynomial
 
 
