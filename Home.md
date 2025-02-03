@@ -10,7 +10,7 @@ Welcome to the porousLab wiki!
 More coming soon...
 
 ## Benchmark examples
-Several validation examples for each physics are presented in the [benchmark](porousLab/benchmark) folder.
+Several validation examples for each physics are presented in the [benchmark](https://github.com/dbcavalcanti/porousLab/tree/main/benchmarks) folder.
 
 ## Material models
 More coming soon...
