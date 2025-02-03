@@ -22,15 +22,15 @@ Several validation examples for each physics are presented in the [benchmark](ht
 - Kueper and Frind
 - CO2 plume
 
-# Mechanical
+### Mechanical
 - Bar traction
 - Elastoplastic pressurized cylinder
 - Notched beam with isotropic damage
 
-## Single-phase hydromechanical
+### Single-phase hydromechanical
 - Terzaghi consolidation
 
-## Two-phase hydromechanical
+### Two-phase hydromechanical
 - Liakopoulos
 
 ## Material models
