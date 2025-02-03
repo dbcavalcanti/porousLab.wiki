@@ -37,6 +37,9 @@ Several validation examples for each physics are presented in the [benchmark](ht
 More coming soon...
 
 ## Analysis
-More coming soon...
-
+*porousLab* supports three types of analysis:
+* Linear:
+  - assembles and solves a linear system.
+* Nonlinear
+* Transient
 
