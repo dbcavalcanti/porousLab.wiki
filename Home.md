@@ -31,7 +31,7 @@ Several validation examples for each physics are presented in the [benchmark](ht
 - Terzaghi consolidation
 
 ## Two-phase hydromechanical
--Liakopoulos
+- Liakopoulos
 
 ## Material models
 More coming soon...
