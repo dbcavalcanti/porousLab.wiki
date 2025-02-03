@@ -1,5 +1,11 @@
 Welcome to the porousLab wiki!
 
+### **Navigation**
+- [Features](#features)
+- [Benchmark Examples](#benchmark-examples)
+- [Material Models](#material-models)
+- [Analysis](#analysis)
+
 ## Features
 More coming soon...
 
@@ -9,7 +15,7 @@ More coming soon...
 ## Material models
 More coming soon...
 
-## Analysis and nonlinear schemes
+## Analysis
 More coming soon...
 
 
