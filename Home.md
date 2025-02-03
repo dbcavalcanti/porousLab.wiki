@@ -45,7 +45,7 @@ Several validation examples for each physics are presented in the [benchmark](ht
 - Liakopoulos
 
 ## Material models
-More coming soon...
+The material models available are presented in [this](https://github.com/dbcavalcanti/porousLab/wiki/Material) wiki.
 
 ## Analysis
 *porousLab* supports three types of analysis:
