@@ -7,7 +7,18 @@ Welcome to the porousLab wiki!
 - [Analysis](#analysis)
 
 ## Features
-More coming soon...
+- Different physics:
+  -- Mechanical
+  -- Single and two-phase flow in porous media
+  -- Hydromechanical with single and two-phase flow in porous media
+- Considering strong discontinuities (fractures, faults, cracks) using an embedded approach;
+
+## Pre-processing tools
+- Structured mesh generation;
+- Transforming linear interpolation meshes into quadratic;
+- Routines to apply boundary conditions over the borders;
+- Automatic identification of the discontinuities inside each element;
+- Renumber the nodes of the mesh to reduce the sparsity of the matrices;
 
 ## Benchmark examples
 Several validation examples for each physics are presented in the [benchmark](https://github.com/dbcavalcanti/porousLab/tree/main/benchmarks) folder.
