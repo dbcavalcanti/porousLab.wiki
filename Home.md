@@ -40,6 +40,13 @@ More coming soon...
 *porousLab* supports three types of analysis:
 * Linear:
   - assembles and solves a linear system.
+  - used to solve linear elastic mechanical problems or get the permanent response of a fluid flow problem
 * Nonlinear
+  - solves a nonlinear mechanical problem
+  - includes several control strategies: load, displacement, arc length, generalized displacement...
+  - provides the load factor vs. displacement response
 * Transient
+  - solves a transient problem using a fully implicit time integration scheme
+  - supports both Newton-Raphson and Picard methods as the nonlinear solver
+  - allows adaptive time stepping
 
