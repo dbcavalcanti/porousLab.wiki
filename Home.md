@@ -8,9 +8,9 @@ Welcome to the porousLab wiki!
 
 ## Features
 - Different physics:
-  -- Mechanical
-  -- Single and two-phase flow in porous media
-  -- Hydromechanical with single and two-phase flow in porous media
+  - - Mechanical
+  - - Single and two-phase flow in porous media
+  - - Hydromechanical with single and two-phase flow in porous media
 - Considering strong discontinuities (fractures, faults, cracks) using an embedded approach;
 
 ## Pre-processing tools
