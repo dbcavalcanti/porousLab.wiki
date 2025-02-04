@@ -1,5 +1,6 @@
-### **Navigation**
+### **List of benchmark problems**
 - [Mechanical](#Mechanical)
+  - [Elastoplastic pressurized cylinder](##elastoplastic-pressurized-cylinder)
 - [Two-phase fluid flow](#two-phase-fluid-flow)
 
 ---
