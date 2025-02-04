@@ -2,6 +2,9 @@
 - [Mechanical](#Mechanical)
   - [Elastoplastic pressurized cylinder](##elastoplastic-pressurized-cylinder)
 - [Two-phase fluid flow](#two-phase-fluid-flow)
+  - [McWhorter](##McWhorter)
+  - [Buckley-Leverett](##buckley-leverett)
+  - [Kueper and Frind](##kueper-and-frind)
 
 ---
 
@@ -43,3 +46,9 @@ A cylindrical arc length control is adopted to obtain the Load vs. Displacement 
 
 ---
 # Two-phase fluid flow
+
+## McWhorter
+
+## Buckley-Leverett
+
+## Kueper and Frind
