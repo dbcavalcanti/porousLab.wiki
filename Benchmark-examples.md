@@ -4,7 +4,7 @@
 
 The problem is
 
-         ![Image](https://github.com/user-attachments/assets/c8693628-2e62-4aee-856a-c0eb09313624)
+![Image](https://github.com/user-attachments/assets/c8693628-2e62-4aee-856a-c0eb09313624)
 
 Due to symmetry a quarter of the domain is used.
 
