@@ -24,27 +24,6 @@ Welcome to the porousLab wiki!
 ## Benchmark examples
 Several validation examples for each physics are presented in the [benchmark](https://github.com/dbcavalcanti/porousLab/tree/main/benchmarks) folder.
 
-### Single-phase fluid flow
-- Dam example
-
-### Two-phase fluid flow
-- McWhorter
-- Buckley-Leverett
-- Liakopoulos
-- Kueper and Frind
-- CO2 plume
-
-### Mechanical
-- Bar traction
-- Elastoplastic pressurized cylinder
-- Notched beam with isotropic damage
-
-### Single-phase hydromechanical
-- Terzaghi consolidation
-
-### Two-phase hydromechanical
-- Liakopoulos
-
 ## Material models
 The material models available are presented in [this](https://github.com/dbcavalcanti/porousLab/wiki/Material) wiki.
 
