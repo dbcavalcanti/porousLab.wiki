@@ -3,8 +3,9 @@
 ## Elastoplastic pressurized cylinder
 
 The problem is
-
-![Image](https://github.com/user-attachments/assets/c8693628-2e62-4aee-856a-c0eb09313624)
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c8693628-2e62-4aee-856a-c0eb09313624" />
+</p>
 
 Due to symmetry a quarter of the domain is used.
 
