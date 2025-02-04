@@ -2,7 +2,8 @@
 
 ## Elastoplastic pressurized cylinder
 
-The problem is
+This problem is used to validate the elastoplastic constitutive material model.
+
 <p align="center">
 <img src="https://github.com/user-attachments/assets/c8693628-2e62-4aee-856a-c0eb09313624" />
 </p>
@@ -20,7 +21,7 @@ The material parameters are
 | Cylinder inner radius (m)                     | $a$                  | 0.1    |
 | Cylinder outer radius (m)                     | $b$                  | 0.2    |
 
-A cylindrical arc length control is adopted to obtain the 
+A cylindrical arc length control is adopted to obtain the Load vs. Displacement response of the cylinder. The displacement evaluated is the internal radial displacement in the inner edge of the cylinder.
 
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_PressurizedCylinder_Result.png" />
