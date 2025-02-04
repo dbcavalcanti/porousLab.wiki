@@ -1,6 +1,8 @@
 To generate meshes that are not rectangular domains, you can use [Gmsh](https://gmsh.info/).
 
-Here you can find an example of a mesh being generated
+Here, you can find the mesh for a [slope stability example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m).
+
+The script will generate two .mat arrays: NODE and ELEM. These should be loaded in the Matlab workspace, as it is done in the [example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m) using this mesh.
 
 ```python
 import numpy as np
