@@ -2,6 +2,16 @@
 
 ## Elastoplastic pressurized cylinder
 
+| Parameter                                      | Symbol      | Value  |
+|-----------------------------------------------|-------------|--------|
+| Elastic modulus (MPa)                         | \(E\)       | 210000 |
+| Poisson's ratio                               | \(\nu\)     | 0.3    |
+| Yield stress in uniaxial tension state (MPa) | \(\sigma_y^p\) | 240    |
+| Reference strain                              | \(\varepsilon_{ref}\) | 0.0001 |
+| Cylinder inner radius (m)                     | \(a\)       | 0.1    |
+| Cylinder outer radius (m)                     | \(b\)       | 0.2    |
+
+
 ![image](https://github.com/user-attachments/assets/c8693628-2e62-4aee-856a-c0eb09313624)
 
 ### Reference
