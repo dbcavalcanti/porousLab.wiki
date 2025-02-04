@@ -18,6 +18,7 @@ Welcome to the porousLab wiki!
 - Transforming linear interpolation meshes into quadratic;
 - Routines to apply boundary conditions over the borders;
 - Automatic identification of the discontinuities inside each element;
+- Repel nodes from the continuum mesh that coincide with the discontinuity nodes
 - Renumber the nodes of the mesh to reduce the sparsity of the matrices;
 
 ## Benchmark examples
