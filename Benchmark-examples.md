@@ -11,6 +11,7 @@ Due to symmetry a quarter of the domain is used.
 
 The material parameters are
 
+<p align="center">
 | Parameter                                      | Symbol               | Value  |
 |-----------------------------------------------|----------------------|--------|
 | Elastic modulus (MPa)                         | $E$                  | 210000 |
@@ -19,6 +20,7 @@ The material parameters are
 | Reference strain                              | $\varepsilon_{ref}$  | 0.0001 |
 | Cylinder inner radius (m)                     | $a$                  | 0.1    |
 | Cylinder outer radius (m)                     | $b$                  | 0.2    |
+</p>
 
 ### Reference
 
