@@ -49,6 +49,12 @@ A cylindrical arc length control is adopted to obtain the Load vs. Displacement 
 
 ## McWhorter
 
+Coming soon...
+
 ## Buckley-Leverett
 
+Coming soon...
+
 ## Kueper and Frind
+
+Coming soon...
