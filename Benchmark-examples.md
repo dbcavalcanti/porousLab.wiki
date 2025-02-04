@@ -20,9 +20,15 @@ The material parameters are
 | Cylinder inner radius (m)                     | $a$                  | 0.1    |
 | Cylinder outer radius (m)                     | $b$                  | 0.2    |
 
+A cylindrical arc length control is adopted to obtain the 
+
+<p align="center">
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_PressurizedCylinder_Result.png" />
+</p>
+
 ### Reference
 
-1. Hill, R. (1998). The mathematical theory of plasticity (Vol. 11). Oxford university press.
+1. Hill, R. (1998). The mathematical theory of plasticity (Vol. 11). Oxford University Press.
 2. Souza Neto, E. A., Peric, D., & Owen, D. R. (2011). Computational methods for plasticity: theory and applications. John Wiley & Sons.
 
 
