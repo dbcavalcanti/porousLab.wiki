@@ -1,3 +1,25 @@
+
+### Single-phase fluid flow
+- Dam example
+
+### Two-phase fluid flow
+- McWhorter
+- Buckley-Leverett
+- Liakopoulos
+- Kueper and Frind
+- CO2 plume
+
+### Mechanical
+- Bar traction
+- Elastoplastic pressurized cylinder
+- Notched beam with isotropic damage
+
+### Single-phase hydromechanical
+- Terzaghi consolidation
+
+### Two-phase hydromechanical
+- Liakopoulos
+
 # Mechanical
 
 ## Elastoplastic pressurized cylinder
