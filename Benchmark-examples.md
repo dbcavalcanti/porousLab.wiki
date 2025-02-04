@@ -1,10 +1,10 @@
 ### **List of benchmark problems**
 - [Mechanical](#Mechanical)
-  - [Elastoplastic pressurized cylinder](##elastoplastic-pressurized-cylinder)
+  - [Elastoplastic pressurized cylinder](#elastoplastic-pressurized-cylinder)
 - [Two-phase fluid flow](#two-phase-fluid-flow)
-  - [McWhorter](##McWhorter)
-  - [Buckley-Leverett](##buckley-leverett)
-  - [Kueper and Frind](##kueper-and-frind)
+  - [McWhorter](#McWhorter)
+  - [Buckley-Leverett](#buckley-leverett)
+  - [Kueper and Frind](#kueper-and-frind)
 
 ---
 
