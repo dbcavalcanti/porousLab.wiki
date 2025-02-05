@@ -7,7 +7,7 @@ Welcome to the porousLab wiki!
 - [Analysis](#analysis)
 
 ## Features
-- Different physics:
+- Different [physics](https://github.com/dbcavalcanti/porousLab/wiki/Physics):
   - Mechanical
   - Single and two-phase flow in porous media
   - Hydromechanical with single and two-phase flow in porous media
