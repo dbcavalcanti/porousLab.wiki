@@ -1,6 +1,6 @@
 # Mechanical physics
 
-## Equation solved
+## Governing equation
 
 Coming soon...
 
@@ -15,5 +15,6 @@ By default the models consider a plane strain condition. To adopt a plane stress
 # Single phase fluid flow physics
 
 Coming soon...
+
 ---
 
