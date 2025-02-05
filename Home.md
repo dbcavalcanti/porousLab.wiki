@@ -44,5 +44,5 @@ The material models available are presented in [this](https://github.com/dbcaval
 
 ## Publications associated
 
-1. Cavalcanti, D., Mejia, C., Roehl, D., de-Pouplana, I., & Oñate, E. (2024). [Hydromechanical embedded finite element for conductive and impermeable strong discontinuities in porous media](https://www.sciencedirect.com/science/article/pii/S0266352X2400363X). Computers and Geotechnics, 172, 106427.
-2. Cavalcanti, D., Mejia, C., Roehl, D., de-Pouplana, I., Casas, G., & Martha, L. F. (2024). [Embedded Finite Element formulation for fluid flow in fractured porous medium](https://www.sciencedirect.com/science/article/abs/pii/S0266352X24003203). Computers and Geotechnics, 171, 106384.
+1. Cavalcanti, D., Mejia, C., Roehl, D., de-Pouplana, I., Casas, G., & Martha, L. F. (2024). [Embedded Finite Element formulation for fluid flow in fractured porous medium](https://www.sciencedirect.com/science/article/abs/pii/S0266352X24003203). Computers and Geotechnics, 171, 106384.
+2. Cavalcanti, D., Mejia, C., Roehl, D., de-Pouplana, I., & Oñate, E. (2024). [Hydromechanical embedded finite element for conductive and impermeable strong discontinuities in porous media](https://www.sciencedirect.com/science/article/pii/S0266352X2400363X). Computers and Geotechnics, 172, 106427.
