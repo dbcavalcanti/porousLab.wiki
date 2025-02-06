@@ -45,14 +45,21 @@ A cylindrical arc length control is adopted to obtain the Load vs. Displacement 
 2. Souza Neto, E. A., Peric, D., & Owen, D. R. (2011). Computational methods for plasticity: theory and applications. John Wiley & Sons.
 
 ---
-Single-phase fluid flow
+#Single-phase fluid flow
 
 ## Cell of a naturally fractured reservoir
 
+This example solves a cell of 200 x 200 m of a naturally fractured reservoir submitted to a pressure gradient.
+
+The 23 fractures are incorporated using the embedded finite element formulation.
+
 <p align="center">
-<img src="https://github.com/dbcavalcanti/porousLab/blob/main/figures/Ex_FracturedCellFluidFlow.png" />
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/figures/Ex_FracturedCellFluidFlow.png"  width="400"/>
 </p>
 
+### Reference
+
+1. Mejia, C., Roehl, D., Rueda, J., & Quevedo, R. (2021). A new approach for modeling three-dimensional fractured reservoirs with embedded complex fracture networks. Computers and Geotechnics, 130, 103928.
 
 ---
 # Two-phase fluid flow
