@@ -41,7 +41,11 @@ Coming soon...
 
 ## Kueper and Frind
 
-Coming soon...
+[This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_CO2InjectionPcPg.m) example
+
+### References
+
+1. Islam, M., Huerta, N., & Dilmore, R. (2020). Effect of Computational schemes on coupled flow and geo-mechanical modeling of CO2 leakage through a compromised well. Computation, 8(4), 98.
 
 ---
 
