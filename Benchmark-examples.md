@@ -18,6 +18,8 @@ This example solves a cell of 200 x 200 m of a naturally fractured reservoir sub
 
 The 23 fractures are incorporated using the embedded finite element formulation.
 
+The result bellow corresponds to the pressure field at the time 127 s.
+
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/main/figures/Ex_FracturedCellFluidFlow.png"  width="400"/>
 </p>
