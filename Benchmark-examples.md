@@ -1,4 +1,4 @@
-### **List of benchmark problems**
+**List of benchmark problems**
 
 - [Single-phase fluid flow](#single-phase-fluid-flow)
   - [Cell of a naturally fractured reservoir](#cell-of-a-naturally-fractured-reservoir)
