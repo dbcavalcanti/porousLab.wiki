@@ -14,7 +14,7 @@
 
 ## Cell of a naturally fractured reservoir
 
-This example solves a cell of 200 x 200 m of a naturally fractured reservoir submitted to a pressure gradient.
+[This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H/Example_FracturedReservoirCell.m) example solves a cell of 200 x 200 m of a naturally fractured reservoir submitted to a pressure gradient.
 
 The 23 fractures are incorporated using the embedded finite element formulation.
 
