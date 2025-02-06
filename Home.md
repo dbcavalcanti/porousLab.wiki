@@ -23,7 +23,7 @@ Welcome to the porousLab wiki!
 - Renumber the nodes of the mesh to reduce the sparsity of the matrices;
 
 ## Benchmark examples
-Several validation examples for each physics are presented in the [benchmark](https://github.com/dbcavalcanti/porousLab/tree/main/benchmarks) folder.
+Several [validation examples] (https://github.com/dbcavalcanti/porousLab/wiki/Benchmark-examples) for each physics are presented in the [benchmark](https://github.com/dbcavalcanti/porousLab/tree/main/benchmarks) folder.
 
 ## Material models
 The material models available are presented in [this](https://github.com/dbcavalcanti/porousLab/wiki/Material) wiki.
