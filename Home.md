@@ -1,6 +1,6 @@
 Welcome to the porousLab wiki!
 
-### **Navigation**
+**Navigation**
 - [Features](#features)
 - [Benchmark Examples](#benchmark-examples)
 - [Material Models](#material-models)
