@@ -1,6 +1,8 @@
 ### **List of benchmark problems**
 - [Mechanical](#Mechanical)
   - [Elastoplastic pressurized cylinder](#elastoplastic-pressurized-cylinder)
+- [Single-phase fluid flow](#single-phase-fluid-flow)
+  - [Cell of a naturally fractured reservoir](#cell-of-a-naturally-fractured-reservoir)
 - [Two-phase fluid flow](#two-phase-fluid-flow)
   - [McWhorter](#McWhorter)
   - [Buckley-Leverett](#buckley-leverett)
@@ -42,6 +44,14 @@ A cylindrical arc length control is adopted to obtain the Load vs. Displacement 
 1. Hill, R. (1998). The mathematical theory of plasticity (Vol. 11). Oxford University Press.
 2. Souza Neto, E. A., Peric, D., & Owen, D. R. (2011). Computational methods for plasticity: theory and applications. John Wiley & Sons.
 
+---
+Single-phase fluid flow
+
+## Cell of a naturally fractured reservoir
+
+<p align="center">
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/figures/Ex_FracturedCellFluidFlow.png" />
+</p>
 
 
 ---
