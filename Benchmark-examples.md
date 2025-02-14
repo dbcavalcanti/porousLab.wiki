@@ -18,7 +18,7 @@
 
 The 23 fractures are incorporated using the embedded finite element formulation.
 
-The result bellow corresponds to the pressure field at the time 127 s.
+The result below corresponds to the pressure field at the time 127 s.
 
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/main/figures/Ex_FracturedCellFluidFlow.png"  width="400"/>
@@ -33,11 +33,26 @@ The result bellow corresponds to the pressure field at the time 127 s.
 
 ## McWhorter
 
-[This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_McWhorterPlPg.m) example
+[This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_McWhorterPcPg.m) problem is used to validate the two-phase flow formulation. McWhorter's problem is a capillary pressure-driven benchmark example for two-phase flow in porous media.
+
+_TODO_: Add figure 
+
+| Parameter                                           | Symbol               | Value             |
+|-----------------------------------------------------|----------------------|-------------------|
+| Liquid density ($kg/m^3$)                           | $\rho_l$             | 1000              |
+| Liquid viscosity ($Pa \cdot s$)                     | $\mu_l$              | $1 \cdot 10^{-3}$ |
+| Liquid bulk modulus ($Pa$)                          | $K_l$                | $1 \cdot 10^{25}$ |
+| Gas density ($kg/m^3$)                              | $\rho_g$             | 1000              |
+| Gas viscosity ($Pa \cdot s$)                        | $\mu_g$              | $1 \cdot 10^{-3}$ |
+| Gas bulk modulus ($Pa$)                             | $K_g$                | $1 \cdot 10^{25}$ |
+| Residual saturation of liquid phase                 | $s_{l}^{res}$        | TODO
+| Residual saturation of gas phase                    | $s_{g}^{res}$        | TODO
+
+
 
 Coming soon...
 
-### References
+### Reference
 
 1. McWhorter, D. B., & Sunada, D. K. (1990). Exact integral solutions for two-phase flow. Water Resources Research, 26(3), 399–413. https://doi.org/10.1029/WR026i003p00399
 
@@ -49,7 +64,7 @@ Coming soon...
 
 [This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_CO2InjectionPcPg.m) example
 
-### References
+### Reference
 
 1. Islam, M., Huerta, N., & Dilmore, R. (2020). Effect of Computational schemes on coupled flow and geo-mechanical modeling of CO2 leakage through a compromised well. Computation, 8(4), 98.
 
