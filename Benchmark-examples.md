@@ -33,7 +33,13 @@ The result bellow corresponds to the pressure field at the time 127 s.
 
 ## McWhorter
 
+[This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_McWhorterPlPg.m) example
+
 Coming soon...
+
+### References
+
+1. McWhorter, D. B., & Sunada, D. K. (1990). Exact integral solutions for two-phase flow. Water Resources Research, 26(3), 399–413. https://doi.org/10.1029/WR026i003p00399
 
 ## Buckley-Leverett
 
