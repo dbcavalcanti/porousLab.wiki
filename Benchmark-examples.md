@@ -33,7 +33,7 @@ The result below corresponds to the pressure field at the time 127 s.
 
 ## McWhorter
 
-<span style="color:red">In progress</span>
+🚨 **Important:** In progress.
 
 [This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_McWhorterPcPg.m) problem is used to validate the two-phase flow formulation. McWhorter's problem is a capillary pressure-driven benchmark example for two-phase flow in porous media.
 
