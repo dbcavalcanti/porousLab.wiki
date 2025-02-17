@@ -37,22 +37,32 @@ The result below corresponds to the pressure field at the time 127 s.
 
 [This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_McWhorterPcPg.m) problem is used to validate the two-phase flow formulation. McWhorter's problem is a capillary pressure-driven benchmark example for two-phase flow in porous media.
 
-_TODO_: Add figure 
+🚨 _TODO_: Add figure 
+
+**Material parameters**
+
+| Parameter                                            | Symbol               | Value             |
+|------------------------------------------------------|----------------------|-------------------|
+| Porosity                                             | $\phi$               | 0.3               |
+| Intrinsic permeability ($m^2$)                       | $k$                  | 1e-10             |
+| Residual saturation of liquid phase                  | $s_{l}^{res}$        | 0.0               |
+| Residual saturation of gas phase                     | $s_{g}^{res}$        | 0.0               |
+| Dynamic viscosity of the liquid phase ($Pa \cdot s$) | $\mu_l$              | 1e-3              |
+| Dynamic viscosity of the gas phase ($Pa \cdot s$)    | $\mu_l$              | 1e-3              |
+| Brooks and Corey entry pressure ($Pa$)               | $p_{b}$              | 5e3               |
+| Brooks and Corey curve fitting parameter             | $\lambda$            | 2                 |
+
+**Problem parameters**
 
 | Parameter                                           | Symbol               | Value             |
 |-----------------------------------------------------|----------------------|-------------------|
-| Liquid density ($kg/m^3$)                           | $\rho_l$             | 1000              |
-| Liquid viscosity ($Pa \cdot s$)                     | $\mu_l$              | $1 \cdot 10^{-3}$ |
-| Liquid bulk modulus ($Pa$)                          | $K_l$                | $1 \cdot 10^{25}$ |
-| Gas density ($kg/m^3$)                              | $\rho_g$             | 1000              |
-| Gas viscosity ($Pa \cdot s$)                        | $\mu_g$              | $1 \cdot 10^{-3}$ |
-| Gas bulk modulus ($Pa$)                             | $K_g$                | $1 \cdot 10^{25}$ |
-| Residual saturation of liquid phase                 | $s_{l}^{res}$        | TODO
-| Residual saturation of gas phase                    | $s_{g}^{res}$        | TODO
+| Initial capillary pressure ($Pa$)                   | $p_c (t=0)$          | 5e4               |
+| Initial gas pressure ($Pa$)                         | $p_g (t=0)$          | 0                 |
+| Left boundary capillary pressure ($Pa$)             | $p_c (x=0)$          | 5e3               |
+| Left boundary gas pressure ($Pa$)                   | $p_g (x=0)$          | 2e5               |
 
 
-
-Coming soon...
+🚨 _TODO_: Add result   
 
 ### Reference
 
