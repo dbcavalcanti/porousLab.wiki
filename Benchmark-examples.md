@@ -8,6 +8,7 @@
   - [Kueper and Frind](#kueper-and-frind)
 - [Mechanical](#Mechanical)
   - [Elastoplastic pressurized cylinder](#elastoplastic-pressurized-cylinder)
+- [Hydro Mechanical](#Hydro Mechanical)
 
 ---
 # Single-phase fluid flow
@@ -115,5 +116,9 @@ A cylindrical arc length control is adopted to obtain the Load vs. Displacement 
 
 1. Hill, R. (1998). The mathematical theory of plasticity (Vol. 11). Oxford University Press.
 2. Souza Neto, E. A., Peric, D., & Owen, D. R. (2011). Computational methods for plasticity: theory and applications. John Wiley & Sons.
+
+---
+
+# Hydro Mechanical
 
 ---
