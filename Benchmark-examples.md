@@ -8,7 +8,7 @@
   - [Kueper and Frind](#kueper-and-frind)
 - [Mechanical](#Mechanical)
   - [Elastoplastic pressurized cylinder](#elastoplastic-pressurized-cylinder)
-- [Hydro Mechanical](#Hydro Mechanical)
+- [Hydro Mechanical](#hydro-mechanical)
 
 ---
 # Single-phase fluid flow
