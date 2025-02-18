@@ -4,9 +4,9 @@
 
 `[mdl.NODE,mdl.ELEM] = regularMeshY(Lx, Ly, Nx, Ny);`
 
-**Set the type of the mesh elements**
+If you want to convert the mesh from linear to quadratic elements, use `differentInterpConversion(mdl)`
 
-`mdl.type = 'ISOQ4';`
+If you want to have different interpolation degrees for the displacement (quadratic) and for the pressure (linear), use the flag `this.differentInterOrder = true` inside the `differentInterpConversion` method.
 
 # **Create the material**
 
