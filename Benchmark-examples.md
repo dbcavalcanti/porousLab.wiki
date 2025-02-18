@@ -40,6 +40,10 @@ The result below corresponds to the pressure field at the time 127 s.
 
 🚨 _TODO_: Add figure 
 
+<p align="center">
+<img src="https://github.com/dbcavalcanti/porousLab/blob/add-wiki-figures/figures/McWhorterScheme.png"  width="450"/>
+</p>
+
 **Material parameters**
 
 | Parameter                                            | Symbol               | Value             |
@@ -62,8 +66,11 @@ The result below corresponds to the pressure field at the time 127 s.
 | Left boundary capillary pressure ($Pa$)             | $p_c (x=0)$          | 5e3               |
 | Left boundary gas pressure ($Pa$)                   | $p_g (x=0)$          | 2e5               |
 
-
 🚨 _TODO_: Add result   
+
+<p align="center">
+<img src="https://github.com/dbcavalcanti/porousLab/blob/add-wiki-figures/figures/McWhorterResult.png"  width="450"/>
+</p>
 
 ### Reference
 
