@@ -39,8 +39,6 @@ The result below corresponds to the pressure field at the time 127 s.
 
 [This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_McWhorterPcPg.m) problem is used to validate the two-phase flow formulation. McWhorter's problem is a capillary pressure-driven benchmark example for two-phase flow in porous media.
 
-🚨 _TODO_: Add figure 
-
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/add-wiki-figures/figures/McWhorterScheme.png"  width="450"/>
 </p>
@@ -66,8 +64,6 @@ The result below corresponds to the pressure field at the time 127 s.
 | Initial gas pressure ($Pa$)                         | $p_g (t=0)$          | 0                 |
 | Left boundary capillary pressure ($Pa$)             | $p_c (x=0)$          | 5e3               |
 | Left boundary gas pressure ($Pa$)                   | $p_g (x=0)$          | 2e5               |
-
-🚨 _TODO_: Add result   
 
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/add-wiki-figures/figures/McWhorterResult.png"  width="400"/>
@@ -105,8 +101,6 @@ _NOTE:_ The capillary pressure vs. saturation law material has been set as UMAT 
 | Left boundary liquid pressure ($Pa$)                | $p_l (x=0)$          | 2e5               |
 | Left boundary gas pressure ($Pa$)                   | $p_g (x=0)$          | 2e5               |
 
-🚨 _TODO_: Add result
-
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/add-wiki-figures/figures/BuckleyLeverettResult.png"  width="400"/>
 </p>
@@ -118,8 +112,6 @@ _NOTE:_ The capillary pressure vs. saturation law material has been set as UMAT 
 ## Kueper and Frind
 
 [This](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/H2/Example_CO2InjectionPcPg.m) example investigates the infiltration of dense non-aqueous phase liquids (DNAPL) in a heterogeneous porous medium. The experiment uses an acrylic glass flume filled with four different sand types, initially water-saturated, to analyze DNAPL migration under controlled saturation conditions.
-
-🚨 _TODO_: Add scheme
 
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/add-wiki-figures/figures/KueperScheme.png"  width="450"/>
@@ -137,8 +129,6 @@ _NOTE:_ The capillary pressure vs. saturation law material has been set as UMAT 
 _NOTE:_ All the sands use the Brooks and Corey law for the liquid and gas relative permeability laws and the capillary pressure law. 
 
 Considering the initial conditions indicated in the scheme figure, the following figure displays the gas saturation degree after 184 seconds.
-
-🚨 _TODO_: Add result
 
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/add-wiki-figures/figures/KueperResult.png"  width="400"/>
