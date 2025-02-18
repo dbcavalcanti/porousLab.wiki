@@ -176,7 +176,7 @@ A cylindrical arc length control is adopted to obtain the Load vs. Displacement 
 
 ---
 
-# Hydro Mechanical
+# Hydromechanical
 
 ## Single-phase flow
 
