@@ -1,0 +1,1 @@
+The program adopts the Object Oriented Programming (OOP) paradigm. Below is the UML diagram of the classes associated with the model definition.
