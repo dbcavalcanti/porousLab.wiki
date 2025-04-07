@@ -53,10 +53,6 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
 - [MaterialDiscontinuity_H](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/MaterialDiscontinuity_H.html)
 
 
-
-
-
-
 ## Material classes
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_material_white_back.png" width="750" />
@@ -89,7 +85,6 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
   - [CapillaryPressureBrooksCorey](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/CapillaryPressureBrooksCorey.html)
   - [CapillaryPressureUMAT](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/CapillaryPressureUMAT.html)
   - [CapillaryPressureLiakopoulos](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/CapillaryPressureLiakopoulos.html)
-
 
 
 ## Analysis classes
