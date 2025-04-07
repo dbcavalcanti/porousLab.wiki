@@ -92,7 +92,6 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
 
 
 
-
 ## Analysis classes
 <p align="center">
 <img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_anl.png" width="750" />
