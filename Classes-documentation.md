@@ -97,7 +97,7 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
   - [Anl_Linear](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/Anl_Linear.html)
   - [Anl_Nonlinear](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/Anl_Nonlinear.html)
   - [Anl_Transient](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/Anl_Transient.html)
-    - [NonlinearScheme](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/Anl_Nonlinear.html)
+    - [NonlinearScheme](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/Anl_NonlinearQuasiStatic.html)
     - [NonlinearScheme_Newton](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/NonlinearScheme_Newton.html)
     - [NonlinearScheme_Picard](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/NonlinearScheme_Picard.html)
 
