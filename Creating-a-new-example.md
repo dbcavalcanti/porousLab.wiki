@@ -106,9 +106,76 @@ mdl.setMaterial(rock, water, gas)
 ```
 
 
-## **Definition of the boundary conditions**
+## **Definition of the problem conditions**
 
-Coming soon...
+This section focuses on the definition of Dirichlet and Neumann boundary conditions, as well as the initial conditions of the problem.
+
+### **Dirichlet boundary conditions**
+
+The Dirichlet boundary conditions is used to impose a displacement, a liquid or a gas pressure, depending on the physics of the problem. These conditions can be imposed to a specific point, node or border:
+
+```matlab
+%% Displacement boundary condition
+mdl.setDisplacementDirichletBCAtNode(15, [0.0, 0.0]);             % Impose 0 displacement in both directions at node 15
+mdl.setDisplacementDirichletBCAtPoint([0.0, 0.5], [0.0, 0.0]);    % Impose 0 displacement in both directions at point [0, 0.5]
+mdl.setDisplacementDirichletBCAtBorder('bottom', [0.0, 0.0]);     % Impose 0 displacement in both directions at bottom border
+```
+
+The syntax for both fluid pressure conditions is the same, expect for the imposed value, that only requires one term. Notice that, in the following piece of code, different pressure terms are imposed: liquid, gas and capillary.
+
+```matlab
+%% Pressure boundary condition
+mdl.setPressureDirichletBCAtNode(15, 120.0);                  % Impose liquid pressure node 15
+mdl.setGasPressureDirichletBCAtPoint([0.0, 0.0], 1.5e6);      % Impose gas pressure at point [0.0, 0.0]
+mdl.setCapillaryPressureDirichletBCAtBorder('left', 5.0e+3)   % Impose capillary pressure at left border
+```
+
+Lastly, the boundary conditions can also be imposed depending on the position of the nodes. In the following case, a piezometric head is imposed depending on the x-coordinate position of the node:
+
+```matlab
+%% Imposing variable pressure boundary condition
+for i = 1:size(mdl.NODE,1)
+    if ((mdl.NODE(i,1) < 8.0) && (abs(mdl.NODE(i,2)-Ly) < 1.0e-9))       % From x=0.0m to x=8.0m, a water table of 12.0m is imposed
+        mdl.setPressureDirichletBCAtNode(i, 120.0);
+    end
+    if ((mdl.NODE(i,1) > 12.0) && (abs(mdl.NODE(i,2)-Ly) < 1.0e-9))      % From x=12.0m to x=24.0m, a water table of 6.0m is imposed
+        mdl.setPressureDirichletBCAtNode(i, 60.0);
+    end
+end
+```
+
+### **Neumann boundary conditions**
+
+The imposition of Neumann boundary conditions follows the same idea as the Dirichlet ones. Neumann boundary conditions can be imposed at a node, point or border. 
+
+Some usage examples are attached:
+
+```matlab
+%% Neumann boundary conditions usage examples
+mdl.setPressureNeumannBCAtNode(60, 1.4e-06);             
+mdl.setGasPressureNeumannBCAtBorder('left', 3.8e-05);
+```
+
+### **Initial conditions**
+
+Initial conditions for liquid and gas pressure can be assigned either locally at selected nodes or globally throughout the domain. In contrast, capillary pressure must be defined globally.
+
+
+```matlab
+%% Initial liquid pressure conditions 
+mdl.setInitialPressureAtNode(16, 200.0);         % Initial liquid pressure of 200 Pa at node 16
+mdl.setInitialPressureAtDomain(200000.0);        % Initial liquid pressure of 200 kPa at the whole domain
+
+%% Initial gas pressure conditions
+mdl.setInitialGasPressureAtNode(4, 100000.0);    % Initial gas pressure of 100 kPa at node 4
+mdl.setInitialGasPressureAtDomain(20000.0);      % Initial gas pressure of 20 kPa at the whole domain
+
+%% Initial capillary pressure conditions
+mdl.setInitialCapillaryPressureAtDomain(3.0);    % Initial capillary pressure of 3 Pa at the whole domain
+```
+
+
+
 
 ## **Definition of the process**
 
