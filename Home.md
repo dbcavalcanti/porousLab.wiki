@@ -2,8 +2,9 @@ Welcome to the porousLab wiki!
 
 **Navigation**
 - [Features](#features)
+- [Adding pre-existing discontinuities](#adding-pre-existing-discontinuities)
 - [Benchmark Examples](#benchmark-examples)
-- [Material Models](#material-models)
+- [Classes documentation](#classes-documentation)
 - [Analysis](#analysis)
 - [Publications associated](#publications-associated)
 
