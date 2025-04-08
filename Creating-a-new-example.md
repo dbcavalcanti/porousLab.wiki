@@ -1,4 +1,18 @@
-## **Initializatin of the model object**
+This page is dedicated to explain how a new example is created.
+
+**Navigation**
+- [Initialization of the model object](#initialization-of-the-model-object)
+- [Creation of the mesh](#creation-of-the-mesh)
+- [Definition of the materials](#definition-of-the-materials)
+- [Definition of the boundary conditions](#definition-of-the-boundary-conditions)
+- [Definition of the process](#definition-of-the-process)
+- [Definition of the post-process](#definition-of-the-post-process)
+
+
+
+
+
+## **Initialization of the model object**
 
 To begin with, the model object must be created considering the physics that must be solved:
 
@@ -41,36 +55,67 @@ mdl.setMesh(node, elem);
 
 ## **Definition of the materials**
 
+Two different types of materials can be defines: the porous media and the fluid (or fluids in the multi-phase flow case).
 
+### **Definition of the porous media**
 
-
-**Create the mesh**
-
-`[mdl.NODE,mdl.ELEM] = regularMeshY(Lx, Ly, Nx, Ny);`
-
-**Convert the mesh from linear to quadratic**
-
-`[this.NODE, this.ELEM] = convertToQuadraticMesh(this.NODE, this.ELEM);`
-
-**Different interpolation elements (linear pressure, quadratic displacement**
-
-`differentInterpConversion(mdl);`
-
-# **Create the material**
-
-A data structure containing the fields _porousMedia_, _liquidFluid_ and _gasFluid_ must be created, such as
+The porous media is defined as:
 
 ```matlab
-mdl.mat = struct( ...
-    'porousMedia', rock, ...
-    'liquidFluid', water, ...
-    'gasFluid', gas);
+%% Create porous media
+rock = PorousMedia('rock');
 ```
-## Porous media 
-The field porousMedia stores an object of the class PorousMedia.
 
-## Fluid of the liquid phase
-The field liquidFluid stores an object of the class Fluid.
+Despite [`PorousMedia`](https://github.com/dbcavalcanti/porousLab/blob/main/src/material/PorousMedia.m) has some by default material properties, they can be modified as follows:
 
-## Fluid of the gas phase
-The field gasFluid stores an object of the class Fluid or IdealGas.
+```matlab
+%% PorousMedia property modification
+rock.K                  = 4.5e-13;        % Intrinsic permeability (m2)
+rock.phi                = 0.2975;         % Porosity
+rock.biot               = 1.0;            % Biot's coefficient
+rock.Ks                 = 1.0e25;         % Solid bulk modulus (Pa)
+rock.Slr                = 0.0;            % Residual liquid saturation
+rock.Sgr                = 0.2;            % Residual gas saturation
+rock.Pb                 = 0.0;            % Gas-entry pressure
+rock.lambda             = 3.0;            % Curve-fitting parameter
+rock.liqRelPermeability = 'Liakopoulos';  % Liquid relative permeability
+rock.gasRelPermeability = 'BrooksCorey';  % Gas relative permeability
+rock.capillaryPressure  = 'Liakopoulos';  % Saturation degree function
+```
+
+### **Definition of the fluids**
+
+The definition of the fluid is analog to the porous media. In this case, two different fluid materials will be defined: one for the water, and the other for gas, using the [`IdealGas`](https://github.com/dbcavalcanti/porousLab/blob/main/src/material/IdealGas.m) class
+
+```matlab
+%% Fluid materials definition
+water = Fluid('water');
+
+gas   = IdealGas('gas');
+gas.mu = 1.8e-5;  % Viscosity (Pa*s)
+gas.K  = 1.0e25;  % Compressibility/Bulk modulus (1/Pa)
+```
+
+### **Setting of the materials**
+
+Finally, the materials must be set to the model as:
+
+```matlab
+%% Set materials to model
+mdl.setMaterial(rock, water, gas)
+```
+
+
+## **Definition of the boundary conditions**
+
+Coming soon...
+
+## **Definition of the process**
+
+Coming soon...
+
+
+## **Definition of the post-process**
+
+Coming soon...
+
