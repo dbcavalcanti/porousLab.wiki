@@ -212,5 +212,38 @@ anl.run(mdl);                                                   % Execute the mo
 
 ## **Definition of the post-process**
 
-Coming soon...
+Once the model is executed, there are different ways to display results.
 
+To begin with, the nodal results can be printed on the command window:
+
+```matlab
+%% Print results to the command window
+mdl.printResults();
+```
+
+Another option to check the results is by plotting the field on the domain. This function is prepared to plot the liquid, gas or capillary pressure:
+
+```matlab
+%% Print the pressure contours on the domain
+mdl.plotField('Pressure');           % Plot the liquid pressure contour
+mdl.plotField('CapillaryPressure');  % Plot the capillary pressure contour
+mdl.plotField('GasPressure');        % Plot the gas pressure contour
+```
+
+If you want to plot the results along a segment, you can use the `plotFieldAlongSegment` function by specifying the start and the end point as well as the variable you want to display:
+
+```matlab
+%% Print the results along a segment
+
+% Specify the start and the end point of the segment
+Xi = [0.0, 0.0]; 
+Xf = [Lx, Ly];
+
+% Specify the results to be displayed:
+mdl.plotFieldAlongSegment('LiquidPressure', Xi, Xf, 500, 'x');     % Plot the liquid pressure
+mdl.plotFieldAlongSegment('CapillaryPressure', Xi, Xf, 500, 'x');  % Plot the capillary pressure
+mdl.plotFieldAlongSegment('GasPressure', Xi, Xf, 500, 'x');        % Plot the gas pressure
+mdl.plotFieldAlongSegment('Uy', Xi, Xf, 500, 'y');                 % Plot the vertical displacement
+```
+
+For more details on the results display options, look up at [`Model`](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/Model.html) documentation.
