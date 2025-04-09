@@ -44,7 +44,7 @@ Ny = 60;     % Number of elements in the y-direction
 [node, elem] = regularMesh(Lx, Ly, Nx, Ny);
 ```
 
-Notice that [`regularMesh`](https://github.com/dbcavalcanti/porousLab/blob/main/src/mesh/regularMesh.m) function also accepts additional inputs, such as the element type and an option to convert elements from linear to quadratic.
+Notice that [`regularMesh`](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/regularMesh.html) function also accepts additional inputs, such as the element type and an option to convert elements from linear to quadratic.
 
 To end up the mesh creation process, the mesh nodes coordinates and connectivities must be set to the model:
 
@@ -66,7 +66,7 @@ The porous media is defined as:
 rock = PorousMedia('rock');
 ```
 
-Despite [`PorousMedia`](https://github.com/dbcavalcanti/porousLab/blob/main/src/material/PorousMedia.m) has some by default material properties, they can be modified as follows:
+Despite [`PorousMedia`](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/PorousMedia.html) has some by default material properties, they can be modified as follows:
 
 ```matlab
 %% PorousMedia property modification
@@ -85,7 +85,7 @@ rock.capillaryPressure  = 'Liakopoulos';  % Saturation degree function
 
 ### **Definition of the fluids**
 
-The definition of the fluid is analog to the porous media. In this case, two different fluid materials will be defined: one for the water, and the other for gas, using the [`IdealGas`](https://github.com/dbcavalcanti/porousLab/blob/main/src/material/IdealGas.m) class
+The definition of the fluid is analog to the porous media. In this case, two different fluid materials will be defined: one for the water, and the other for gas, using the [`IdealGas`](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/IdealGas.html) class
 
 ```matlab
 %% Fluid materials definition
@@ -176,10 +176,38 @@ mdl.setInitialCapillaryPressureAtDomain(3.0);    % Initial capillary pressure of
 
 
 
-
 ## **Definition of the process**
 
-Coming soon...
+Following the definition of the model, mesh, materials, and boundary conditions, the next step involves specifying the analysis procedure.
+
+First of all, some required parameters must be defined, such as the time step or the total simulation time.
+
+```matlab
+%% Analysis basic parameters
+ti        = 0.0;    % Initial time
+dt        = 1.0;    % Time step
+tf        = 500.0;  % Final time
+```
+
+According to the documentation, it is possible to employ an adaptive time-stepping strategy. To ensure convergence, appropriate values for the minimum and maximum time steps must be defined:
+
+```matlab
+%% Adaptive time step parameters
+dtmax     = 50.0;   % Maximum time step
+dtmin     = 0.001;  % Minimum time step
+adaptStep = true;   % Adaptive step size
+```
+
+Once all the parameters have been defined, the transient solver—either [Newton](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/NonlinearScheme_Newton.html) or [Picard](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/NonlinearScheme_Picard.html)—must be selected. The solver is then configured using the specified parameters, and finally, the model can be executed.
+
+```matlab
+%% Run analysis
+anl = Anl_Transient("Newton");                                  % Set up Newton as the nonlinear solver
+anl.setUpTransientSolver(ti, dt, tf, dtmax, dtmin, adaptStep);  % Set up the analysis parameters
+anl.run(mdl);                                                   % Execute the model
+```
+
+
 
 
 ## **Definition of the post-process**
