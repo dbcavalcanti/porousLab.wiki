@@ -64,126 +64,60 @@ Ny = 50;   % Number of elements in the y-direction
 mdl.setMesh(node, elem);
 ```
 
+And it results in the following mesh:
+
+Coming soon...
+
+
 ## **Definition of the materials**
 
-Two different types of materials can be defines: the porous media and the fluid (or fluids in the multi-phase flow case).
-
-### **Definition of the porous media**
-
-The porous media is defined as:
+Two different materials have to be defined. On the one hand, a `PorousMedia` material, representing the solid matrix, and on the other hand, a `Fluid` material, representing the water. Notice that, even though `PorousMedia` and `Fluid` have some by default properties, other values can be set.
 
 ```matlab
-%% Create porous media
+%% Create the porous media
 rock = PorousMedia('rock');
-```
+rock.K     = 1.15741e-12;   % Intrinsic permeability (m2)
+rock.phi   = 0.3;           % Porosity
+rock.Young = 1.0e+6;        % Young modulus (Pa)
+rock.nu    = 0.3;           % Poisson ratio
 
-Despite [`PorousMedia`](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/PorousMedia.html) has some by default material properties, they can be modified as follows:
-
-```matlab
-%% PorousMedia property modification
-rock.K                  = 4.5e-13;        % Intrinsic permeability (m2)
-rock.phi                = 0.2975;         % Porosity
-rock.biot               = 1.0;            % Biot's coefficient
-rock.Ks                 = 1.0e25;         % Solid bulk modulus (Pa)
-rock.Slr                = 0.0;            % Residual liquid saturation
-rock.Sgr                = 0.2;            % Residual gas saturation
-rock.Pb                 = 0.0;            % Gas-entry pressure
-rock.lambda             = 3.0;            % Curve-fitting parameter
-rock.liqRelPermeability = 'Liakopoulos';  % Liquid relative permeability
-rock.gasRelPermeability = 'BrooksCorey';  % Gas relative permeability
-rock.capillaryPressure  = 'Liakopoulos';  % Saturation degree function
-```
-
-### **Definition of the fluids**
-
-The definition of the fluid is analog to the porous media. In this case, two different fluid materials will be defined: one for the water, and the other for gas, using the [`IdealGas`](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/IdealGas.html) class
-
-```matlab
-%% Fluid materials definition
+%% Create the fluid
 water = Fluid('water');
 
-gas   = IdealGas('gas');
-gas.mu = 1.8e-5;  % Viscosity (Pa*s)
-gas.K  = 1.0e25;  % Compressibility/Bulk modulus (1/Pa)
+%% Set the material to model
+mdl.setMaterial(rock, water);
 ```
-
-### **Setting of the materials**
-
-Finally, the materials must be set to the model as:
-
-```matlab
-%% Set materials to model
-mdl.setMaterial(rock, water, gas)
-```
-
 
 ## **Definition of the problem conditions**
 
-This section focuses on the definition of Dirichlet and Neumann boundary conditions, as well as the initial conditions of the problem.
+Once the model, the mesh and the materials are defined, it is time to define the conditions of the problem.
 
-### **Dirichlet boundary conditions**
-
-The Dirichlet boundary conditions is used to impose a displacement, a liquid or a gas pressure, depending on the physics of the problem. These conditions can be imposed to a specific point, node or border:
+As seen at the beginning, the horizontal displacements are restricted at the lateral boundaries while both the vertical and horizontal displacements are also restricted at the bottom boundary. To impose them, the following commands must be used:
 
 ```matlab
-%% Displacement boundary condition
-mdl.setDisplacementDirichletBCAtNode(15, [0.0, 0.0]);             % Impose 0 displacement in both directions at node 15
-mdl.setDisplacementDirichletBCAtPoint([0.0, 0.5], [0.0, 0.0]);    % Impose 0 displacement in both directions at point [0, 0.5]
-mdl.setDisplacementDirichletBCAtBorder('bottom', [0.0, 0.0]);     % Impose 0 displacement in both directions at bottom border
+%% Impose Displacements
+mdl.setDisplacementDirichletBCAtBorder('bottom', [0.0, 0.0]);      % Bottom boundary
+mdl.setDisplacementDirichletBCAtBorder('left',   [0.0, NaN]);      % Left boundary
+mdl.setDisplacementDirichletBCAtBorder('right',  [0.0, NaN]);      % Right boundary
 ```
 
-The syntax for both fluid pressure conditions is the same, expect for the imposed value, that only requires one term. Notice that, in the following piece of code, different pressure terms are imposed: liquid, gas and capillary.
+Atmospheric pressure must be imposed at the bottom border:
 
 ```matlab
-%% Pressure boundary condition
-mdl.setPressureDirichletBCAtNode(15, 120.0);                  % Impose liquid pressure node 15
-mdl.setGasPressureDirichletBCAtPoint([0.0, 0.0], 1.5e6);      % Impose gas pressure at point [0.0, 0.0]
-mdl.setCapillaryPressureDirichletBCAtBorder('left', 5.0e+3)   % Impose capillary pressure at left border
+%% Impose pressure boundary condition
+mdl.setPressureDirichletBCAtBorder('top', 0.0);          % Top boundary pressure
 ```
 
-Lastly, the boundary conditions can also be imposed depending on the position of the nodes. In the following case, a piezometric head is imposed depending on the x-coordinate position of the node:
+And finally, the load at the upper boundary must be imposed to induce the consolidation process:
 
 ```matlab
-%% Imposing variable pressure boundary condition
-for i = 1:size(mdl.NODE,1)
-    if ((mdl.NODE(i,1) < 8.0) && (abs(mdl.NODE(i,2)-Ly) < 1.0e-9))       % From x=0.0m to x=8.0m, a water table of 12.0m is imposed
-        mdl.setPressureDirichletBCAtNode(i, 120.0);
-    end
-    if ((mdl.NODE(i,1) > 12.0) && (abs(mdl.NODE(i,2)-Ly) < 1.0e-9))      % From x=12.0m to x=24.0m, a water table of 6.0m is imposed
-        mdl.setPressureDirichletBCAtNode(i, 60.0);
-    end
-end
+%% Impose the load the top border
+mdl.addLoadAtBorder('top', 2, -1.0e4);
 ```
 
-### **Neumann boundary conditions**
-
-The imposition of Neumann boundary conditions follows the same idea as the Dirichlet ones. Neumann boundary conditions can be imposed at a node, point or border. 
-
-Some usage examples are attached:
-
-```matlab
-%% Neumann boundary conditions usage examples
-mdl.setPressureNeumannBCAtNode(60, 1.4e-06);             
-mdl.setGasPressureNeumannBCAtBorder('left', 3.8e-05);
-```
-
-### **Initial conditions**
-
-Initial conditions for liquid and gas pressure can be assigned either locally at selected nodes or globally throughout the domain. In contrast, capillary pressure must be defined globally.
 
 
-```matlab
-%% Initial liquid pressure conditions 
-mdl.setInitialPressureAtNode(16, 200.0);         % Initial liquid pressure of 200 Pa at node 16
-mdl.setInitialPressureAtDomain(200000.0);        % Initial liquid pressure of 200 kPa at the whole domain
 
-%% Initial gas pressure conditions
-mdl.setInitialGasPressureAtNode(4, 100000.0);    % Initial gas pressure of 100 kPa at node 4
-mdl.setInitialGasPressureAtDomain(20000.0);      % Initial gas pressure of 20 kPa at the whole domain
-
-%% Initial capillary pressure conditions
-mdl.setInitialCapillaryPressureAtDomain(3.0);    % Initial capillary pressure of 3 Pa at the whole domain
-```
 
 
 
