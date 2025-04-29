@@ -1,7 +1,9 @@
-This page is dedicated to explain how a new example is created.
+This page is dedicated to explain how a new example is created. The tutorial is made to solve the single-phase coupled hydromechanical [Terzaghi](https://github.com/dbcavalcanti/porousLab/blob/main/examples/HM/example_hm_terzaghi.m) consolidation problem.
+
 
 **Navigation**
-- [Initialization of the model object](#initialization-of-the-model-object)
+- [Description of the problem](#description-of-the-problem)
+- [Initialization of the example and the model object](#initialization-of-the-example-and-the-model-object)
 - [Creation of the mesh](#creation-of-the-mesh)
 - [Definition of the materials](#definition-of-the-materials)
 - [Definition of the boundary conditions](#definition-of-the-boundary-conditions)
@@ -9,46 +11,55 @@ This page is dedicated to explain how a new example is created.
 - [Definition of the post-process](#definition-of-the-post-process)
 
 
+## **Description of the problem**
+
+Coming soon...
 
 
+## **Initialisation of the example and the model object**
 
-## **Initialization of the model object**
-
-To begin with, the model object must be created considering the physics that must be solved:
+To initialize the example script, there path to source directory as well as the header of the framework must be included:
 
 ```matlab
-%% Create the hydraulic model
-mdl = Model_H();
+%% Path to source directory
+src_dir = fullfile(fileparts(mfilename('fullpath')), '..', '..', 'src');
+addpath(genpath(src_dir));
+
+%% Add the framework header
+print_header;
 ```
-The available models are attached in [Classes Documentation](https://github.com/dbcavalcanti/porousLab/wiki/Classes-documentation).
+
+Now, the model object must be created considering the physics that must be solved:
+
+```matlab
+%% Create the hydromechanical model
+mdl = Model_HM();
+```
 
 The model can be configured with options such as:
 
 ```matlab
-mdl.massLumping     = true;  % Diagonalize compressibility matrix (mass lumping)
-mdl.lumpStrategy    = 2;     % Impose the mass lumping strategy
-mdl.isAxisSymmetric = true;  % The model is axissymetric
-mdl.gravityOn       = true;  % The gravity is considered for the problem
+mdl.lumpStrategy    = 2;      % Impose the mass lumping strategy (if considered)
+mdl.massLumping     = false;  % Diagonalize compressibility matrix (mass lumping)
+mdl.isAxisSymmetric = false;  % The model is axissymetric
+mdl.gravityOn       = false;  % The gravity is considered for the problem
 ```
+
+To check the available models and the personalization options, go to [Classes Documentation](https://github.com/dbcavalcanti/porousLab/wiki/Classes-documentation).
+
 
 ## **Creation of the mesh**
 
-The presented [Examples](https://github.com/dbcavalcanti/porousLab/tree/main/examples) use the `regularMesh` function to define the regular quadrilateral mesh. To use this function, you must specify the domain limits and the number of divisions in each direction:
+To create the mesh, the length and the number of elements in both directions must be imposed. Then, the mesh is created and set to the model
 
 ```matlab
 %% Create the mesh
-Lx = 200.0;  % Horizontal dimension (m)
-Ly = 6.0;    % Vertical dimension (m)
-Nx = 30;     % Number of elements in the x-direction
-Ny = 60;     % Number of elements in the y-direction
+Lx = 0.1;  % Horizontal dimension (m)
+Ly = 1.0;  % Vertical dimension (m)
+Nx = 5;    % Number of elements in the x-direction
+Ny = 50;   % Number of elements in the y-direction
 [node, elem] = regularMesh(Lx, Ly, Nx, Ny);
-```
 
-Notice that [`regularMesh`](https://raw.githack.com/dbcavalcanti/porousLab/main/docs/html/regularMesh.html) function also accepts additional inputs, such as the element type and an option to convert elements from linear to quadratic.
-
-To end up the mesh creation process, the mesh nodes coordinates and connectivities must be set to the model:
-
-```matlab
 %% Set mesh to model
 mdl.setMesh(node, elem);
 ```
