@@ -2,7 +2,7 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
 
 ## Model classes
 <p align="center">
-<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_model_white_back.png" width="750" />
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_model_white.png" width="750" />
 </p>
 
 ### Model classes
@@ -55,7 +55,7 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
 
 ## Material classes
 <p align="center">
-<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_material_white_back.png" width="750" />
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_material_white.png" width="750" />
 </p>
 
 ### Material type classes
@@ -89,7 +89,7 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
 
 ## Analysis classes
 <p align="center">
-<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_anl_white_back.png" width="750" />
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_anl_white.png" width="750" />
 </p>
 
 ### Analysis classes
