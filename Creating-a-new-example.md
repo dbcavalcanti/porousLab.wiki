@@ -7,7 +7,7 @@ The **PorousLab** framework is designed for object-oriented simulation of porous
 
 ---
 
-## 🧠 General Workflow
+## General Workflow
 
 ```text
 Algorithm: Setting up an example in PorousLab
@@ -39,7 +39,7 @@ Algorithm: Setting up an example in PorousLab
 
 ---
 
-## 🧩 Pre-processing
+## Pre-processing
 
 ### Mesh Generation
 
@@ -71,7 +71,7 @@ Physics-specific methods like:
 
 ---
 
-## 📊 Post-processing
+## Post-processing
 
 Visualization is done through `FEMPlot` methods:
 - `plotField('pressure')`: scalar field contour
