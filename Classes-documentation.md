@@ -2,7 +2,7 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
 
 ## Model classes
 <p align="center">
-<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_model_white.png" width="750" />
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_model_transp.png" width="750" />
 </p>
 
 ### Model classes
@@ -89,7 +89,7 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
 
 ## Analysis classes
 <p align="center">
-<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_anl_white.png" width="750" />
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_anl_transp.png" width="750" />
 </p>
 
 ### Analysis classes
