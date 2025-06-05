@@ -26,20 +26,11 @@ To export a mesh in the correct format for PorousLab, we provide a Python utilit
 
 🔗 [`Gmsh2Porouslab.py`](https://github.com/dbcavalcanti/porousLab/blob/main/src/auxiliary/Gmsh2Porouslab.py)
 
-This function exports two `.mat` arrays:
-- `NODE`: a `[N x 2]` array of node coordinates
-- `ELEM`: a `{Nelem x 1}` cell array of element connectivities
+This function exports a `.mat` containing:
+- `node`: a `[N x 2]` array of node coordinates
+- `elem`: a `{Nelem x 1}` cell array of element connectivities
 
 These can be loaded directly into the MATLAB workspace.
-
----
-
-## 🧪 Example: Slope Stability Mesh
-
-The [Slope Stability Example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m) demonstrates how to:
-- Create a custom geometry with Gmsh
-- Export the mesh
-- Load it into PorousLab
 
 ---
 
@@ -140,12 +131,18 @@ gmsh.finalize()
 
 ## 📥 Loading the Mesh in MATLAB
 
+The [Slope Stability Example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m) demonstrates how to use it.
+
 ```matlab
-load('MeshSlopeStabilityTransfiniteQuadratic.mat');  % Loads NODE and ELEM
+load('MeshSlopeStabilityTransfiniteQuadratic.mat');  % Loads node and elem
 ```
 
 These arrays can be passed directly into your PorousLab model setup.
 
+```matlab
+% Set mesh to model
+mdl.setMesh(node, elem);
+```
 ---
 
 ## 🔗 Related Resources
