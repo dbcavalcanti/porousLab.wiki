@@ -1,4 +1,4 @@
-# 🧩 Using Gmsh to Generate Arbitrary 2D Meshes for PorousLab
+# Using Gmsh to Generate Arbitrary 2D Meshes for PorousLab
 
 To generate meshes for **non-rectangular domains** in [**PorousLab**](https://github.com/dbcavalcanti/porousLab), we recommend using [**Gmsh**](https://gmsh.info/), an open-source mesh generator with a built-in scripting language and Python API.
 
@@ -34,9 +34,9 @@ These can be loaded directly into the MATLAB workspace.
 
 ---
 
-## 🧾 Gmsh Python Template
+## Example of mesh created using Gmsh Python API
 
-Below is a complete Gmsh script example for generating a structured, transfinite, and quadratic 2D mesh:
+Below is the script for generating the mesh for the [Slope Stability Example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m).
 
 ```python
 import gmsh
