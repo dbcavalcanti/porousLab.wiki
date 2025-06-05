@@ -55,7 +55,7 @@ The program adopts the Object Oriented Programming (OOP) paradigm. Below is the 
 
 ## Material classes
 <p align="center">
-<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_material_white.png" width="750" />
+<img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/diagrams/uml_class_material_transp.png" width="750" />
 </p>
 
 ### Material type classes
