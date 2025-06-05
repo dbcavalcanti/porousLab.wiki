@@ -4,7 +4,6 @@ Welcome to the porousLab wiki!
 - [Features](#features)
 - [Pre-processing tools](#pre-processing-tools)
 - [Benchmark Examples](#benchmark-examples)
-- [Material Models](#material-models)
 - [Analysis](#analysis)
 - [Publications associated](#publications-associated)
 
@@ -25,9 +24,6 @@ Welcome to the porousLab wiki!
 
 ## Benchmark examples
 Several [validation examples](https://github.com/dbcavalcanti/porousLab/wiki/Benchmark-examples) for each physics are presented in the [examples](https://github.com/dbcavalcanti/porousLab/tree/main/examples) folder.
-
-## Material models
-The material models available are presented in [this](https://github.com/dbcavalcanti/porousLab/wiki/Material) wiki.
 
 ## Analysis
 *porousLab* supports three types of analysis:
