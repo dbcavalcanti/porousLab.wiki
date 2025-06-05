@@ -1,43 +1,40 @@
 # How to Create an Example in PorousLab
 
-The usage of the **PorousLab** framework follows a structured, object-oriented workflow with two main stages:
+The **PorousLab** framework is designed for object-oriented simulation of porous media problems. A simulation follows a well-defined workflow involving two main objects:
 
-1. **Model definition and configuration**
-2. **Analysis setup and execution**
+- `mdl`: the model object (geometry, materials, boundary conditions)
+- `anl`: the analysis object (solver settings, execution)
 
-The user interacts with two core objects:
-- `mdl`: the model object (defines mesh, materials, BCs, etc.)
-- `anl`: the analysis object (defines solver settings and runs the simulation)
+---
 
-## 🧠 Workflow Overview
+## 🧠 General Workflow
 
-Below is the typical workflow used to set up and run an example:
+```text
+Algorithm: Setting up an example in PorousLab
 
-```matlab
-% STEP 1: Create and configure the model object (mdl)
-mdl = Model_H();                           % or Model_M, Model_HM, etc.
-[node, elem] = regularMesh(...);          % or load mesh externally
-mdl.setMesh(node, elem);                  % assign the mesh
+1. Create and configure the model object (mdl):
+   a. Instantiate the appropriate model class 
+      (e.g., Model_H, Model_M, Model_HM)
+   b. Load or generate mesh data: node, elem
+   c. Set the mesh using: mdl.setMesh(node, elem)
+   d. Define and configure material objects 
+      (e.g., PorousMedia, Fluid)
+   e. Assign materials to the model: mdl.setMaterial(...)
+   f. Apply boundary and initial conditions
 
-% Define and assign material(s)
-fluid = Fluid('water');
-fluid.rho = 1000;
-fluid.mu = 1e-3;
-mdl.setMaterial(fluid);
+2. Create and configure the analysis object (anl):
+   a. Instantiate analysis class 
+      (e.g., Anl_Linear, Anl_Transient)
+   b. Set solver parameters (e.g., time step, tolerances)
 
-% Apply boundary/initial conditions
-mdl.setPressureDirichletBCAtBorder('left', 1e5);
-mdl.setPressureDirichletBCAtBorder('right', 0);
+3. Run the simulation:
+   anl.run(mdl)
 
-% STEP 2: Create and configure the analysis object (anl)
-anl = Anl_Linear();                        % or Anl_Transient, etc.
-anl.setMaxIter(20);                        % set solver parameters
-
-% STEP 3: Run the simulation
-anl.run(mdl);
-
-% STEP 4: Post-process results
-mdl.plotField('pressure');
+4. Post-process the results:
+   Use built-in tools such as:
+   - mdl.plotField('variable')
+   - mdl.plotFieldAlongSegment(...)
+   - mdl.plotDeformedMesh(...)
 ```
 
 ---
@@ -46,60 +43,43 @@ mdl.plotField('pressure');
 
 ### Mesh Generation
 
-- Meshes are defined by:
-  - `NODE`: matrix of node coordinates
-  - `ELEM`: cell array of element connectivity
+PorousLab uses:
+- `NODE`: an `[nNodes x 2]` matrix with node coordinates
+- `ELEM`: a `{nElem x 1}` cell array with element connectivity
 
-- Supported via:
-  - Internal generators: `regularMesh(...)` for structured 2D grids
-  - External tools: GMSH (see [Gmsh2PorousLab](https://github.com/dbcavalcanti/porousLab/blob/main/src/auxiliary/Gmsh2Porouslab.py))
+Meshes can be:
+- Generated internally with `regularMesh(...)`
+- Imported from external tools such as Gmsh using [this converter](https://github.com/dbcavalcanti/porousLab/blob/main/src/auxiliary/Gmsh2Porouslab.py)
 
-- Set the mesh using:
-
+Assign mesh to the model with:
 ```matlab
 mdl.setMesh(node, elem);
 ```
 
-This automatically initializes internal counters such as the number of nodes, elements, and degrees of freedom (DOFs).
-
 ---
 
-### Boundary and Initial Conditions
+### Boundary Conditions
 
-Three options to apply BCs:
+You can apply Dirichlet and Neumann BCs in three ways:
+- **At node**: `setDirichletBCAtNode`, `setNeumannBCAtNode`
+- **At point**: `setDirichletBCAtPoint`, `setNeumannBCAtPoint`
+- **At border**: `setDirichletBCAtBorder('left')`, etc.
 
-| Method | Description |
-|--------|-------------|
-| `setDirichletBCAtNode` / `setNeumannBCAtNode` | Target a specific node by ID |
-| `setDirichletBCAtPoint` / `setNeumannBCAtPoint` | Find and apply to closest node from a point |
-| `setDirichletBCAtBorder` / `setNeumannBCAtBorder` | Apply to named borders: `'left'`, `'right'`, `'top'`, `'bottom'` |
-
-Physics-specific wrappers:
-- Mechanics: `setDisplacementDirichletBCAtBorder`
-- Hydraulics: `setPressureDirichletBCAtNode`, `setPressureDirichletBCAtBorder`
-
-Neumann conditions (e.g., tractions or fluxes) are applied through equivalent nodal loads, and enriched formulations handle integration at discontinuities carefully.
+Physics-specific methods like:
+- `setPressureDirichletBCAtNode`
+- `setDisplacementDirichletBCAtBorder`
 
 ---
 
 ## 📊 Post-processing
 
-PorousLab provides built-in visualization tools via the `FEMPlot` class.
+Visualization is done through `FEMPlot` methods:
+- `plotField('pressure')`: scalar field contour
+- `plotFieldAlongSegment(p1, p2, 'pressure')`: profile plot
+- `plotDeformedMesh(scale)`: view deformed configuration (mechanics)
 
-### Graphical Outputs
-
-- `plotField('variable')`: Show contours of fields such as pressure or displacement.
-- `plotFieldAlongSegment(p1, p2, 'variable')`: Evaluate a field along a segment.
-- `plotDeformedMesh(scale)`: Show the deformed configuration (mechanical models only).
-
-### Textual Outputs
-
-- `printResults`: Print nodal values of primary variables (e.g., pressure, displacement).
-- `printResultsHeader`: Customize headers for each model type.
+Textual outputs:
+- `printResults()`: print nodal results
+- `printResultsHeader()`: customize variable labels
 
 ---
-
-## 🔍 Additional Resources
-
-- [Slope Stability Example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m)
-- [Gmsh Export Script](https://github.com/dbcavalcanti/porousLab/blob/main/src/auxiliary/Gmsh2Porouslab.py)
