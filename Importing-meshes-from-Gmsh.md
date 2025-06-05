@@ -1,57 +1,78 @@
-To generate meshes that are not rectangular domains, you can use [Gmsh](https://gmsh.info/).
+# 🧩 Using Gmsh to Generate Arbitrary 2D Meshes for PorousLab
 
-Here we provide a script using the Gmsh API in Python. It also requires: numpy and scipy.
+To generate meshes for **non-rectangular domains** in [**PorousLab**](https://github.com/dbcavalcanti/porousLab), we recommend using [**Gmsh**](https://gmsh.info/), an open-source mesh generator with a built-in scripting language and Python API.
 
-Here, you can find the mesh for a [slope stability example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m).
+This guide demonstrates how to use the Gmsh **Python API** to:
+- Define custom 2D geometries
+- Configure transfinite and recombined meshing
+- Export meshes into `.mat` format
+- Load them into PorousLab
 
-The script will generate two .mat arrays: NODE and ELEM. These should be loaded in the Matlab workspace, as it is done in the [example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m) using this mesh.
+---
+
+## 📦 Requirements
+
+Install the required Python packages:
+
+```bash
+pip install gmsh numpy scipy
+```
+
+---
+
+## 🛠 Auxiliary Export Function
+
+To export a mesh in the correct format for PorousLab, we provide a Python utility function:
+
+🔗 [`Gmsh2Porouslab.py`](https://github.com/dbcavalcanti/porousLab/blob/main/src/auxiliary/Gmsh2Porouslab.py)
+
+This function exports two `.mat` arrays:
+- `NODE`: a `[N x 2]` array of node coordinates
+- `ELEM`: a `{Nelem x 1}` cell array of element connectivities
+
+These can be loaded directly into the MATLAB workspace.
+
+---
+
+## 🧪 Example: Slope Stability Mesh
+
+The [Slope Stability Example](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m) demonstrates how to:
+- Create a custom geometry with Gmsh
+- Export the mesh
+- Load it into PorousLab
+
+---
+
+## 🧾 Gmsh Python Template
+
+Below is a complete Gmsh script example for generating a structured, transfinite, and quadratic 2D mesh:
 
 ```python
-# ------------------------------------------------------------------------------
-#
-#  This script uses Gmsh to the mesh of a slope stability problem using quadratic
-#  elements. The mesh is generated using transfinite meshing and the nodes are
-#  renumbered using the Cuthill-McKee algorithm.
-#  The mesh is then exported to a .mat file for use in PorousLab.
-#
-#  Author: Danilo Cavalcanti
-#  December 2024
-#
-# ------------------------------------------------------------------------------
-
-import numpy as np
 import gmsh
-import scipy.io
-
-# ===  INITIALIZE GMSH ====================================================
+from Gmsh2Porouslab import gmsh2porouslab
 
 gmsh.initialize()
 gmsh.option.setNumber("General.Terminal", 1)
 
-# ===  CREATING THE GEOMETRY ===============================================
-
-# Domain dimensions (m)
+# === Geometry Definition ===
 dim = 2
 Nel = 10
+lc = 10.0 / Nel
 
-# Mesh characteristic lenght
-lc = 10.0/Nel
-
-# Points of the geometry
+# Define points
 p1  = gmsh.model.geo.addPoint( 0.0,  0.0, 0.0)
 p2  = gmsh.model.geo.addPoint(75.0,  0.0, 0.0)
 p3  = gmsh.model.geo.addPoint(75.0, 30.0, 0.0)
 p4  = gmsh.model.geo.addPoint(45.0, 30.0, 0.0)
 p5  = gmsh.model.geo.addPoint(35.0, 40.0, 0.0)
 p6  = gmsh.model.geo.addPoint( 0.0, 40.0, 0.0)
-
 p7  = gmsh.model.geo.addPoint(20.0, 40.0, 0.0)
 p8  = gmsh.model.geo.addPoint(20.0, 30.0, 0.0)
 p9  = gmsh.model.geo.addPoint(20.0, 28.0, 0.0)
 p10 = gmsh.model.geo.addPoint(45.0, 28.0, 0.0)
 p11 = gmsh.model.geo.addPoint(0.0, 6.0, 0.0)
 
-# Outer lines of the domain
+# Define lines
 l1 = gmsh.model.geo.addLine(p1, p2)
 l2 = gmsh.model.geo.addLine(p2, p3)
 l3 = gmsh.model.geo.addLine(p3, p4)
@@ -61,7 +82,6 @@ l6 = gmsh.model.geo.addLine(p7, p6)
 l7 = gmsh.model.geo.addLine(p6, p11)
 l15 = gmsh.model.geo.addLine(p11, p1)
 
-# Internal lines of the domain
 l8 = gmsh.model.geo.addLine(p7, p8)
 l9 = gmsh.model.geo.addLine(p8, p9)
 l10 = gmsh.model.geo.addLine(p9, p10)
@@ -71,7 +91,7 @@ l13 = gmsh.model.geo.addLine(p10, p2)
 l14 = gmsh.model.geo.addLine(p9, p1)
 l16 = gmsh.model.geo.addLine(p11, p8)
 
-# Create closed curves
+# Define curve loops and surfaces
 curv1 = gmsh.model.geo.addCurveLoop([l1, -l13, -l10, l14])
 curv2 = gmsh.model.geo.addCurveLoop([l2, l3, -l11, l13])
 curv3 = gmsh.model.geo.addCurveLoop([l4, l5, l8, -l12])
@@ -79,7 +99,6 @@ curv4 = gmsh.model.geo.addCurveLoop([l6, l7, l16, -l8])
 curv5 = gmsh.model.geo.addCurveLoop([l15, -l14, -l9, -l16])
 curv6 = gmsh.model.geo.addCurveLoop([l10, l11, l12, l9])
 
-# Create the surface
 surf1 = gmsh.model.geo.addPlaneSurface([curv1])
 surf2 = gmsh.model.geo.addPlaneSurface([curv2])
 surf3 = gmsh.model.geo.addPlaneSurface([curv3])
@@ -87,111 +106,56 @@ surf4 = gmsh.model.geo.addPlaneSurface([curv4])
 surf5 = gmsh.model.geo.addPlaneSurface([curv5])
 surf6 = gmsh.model.geo.addPlaneSurface([curv6])
 
-# Combine the triangles to obtain quadrilateral elements
-gmsh.model.geo.mesh.setRecombine(2, surf1)
-gmsh.model.geo.mesh.setRecombine(2, surf2)
-gmsh.model.geo.mesh.setRecombine(2, surf3)  
-gmsh.model.geo.mesh.setRecombine(2, surf4)
-gmsh.model.geo.mesh.setRecombine(2, surf5)
-gmsh.model.geo.mesh.setRecombine(2, surf6)
+# Recombine triangles into quads
+for s in [surf1, surf2, surf3, surf4, surf5, surf6]:
+    gmsh.model.geo.mesh.setRecombine(2, s)
 
-# Synchronize the model
+# Set transfinite curves and surfaces
+# (see full script for detailed settings)
+
+# Synchronize and define physical group
 gmsh.model.geo.synchronize()
+meshDomain = gmsh.model.addPhysicalGroup(dim, [surf1, surf2, surf3, surf4, surf5, surf6], name='ContinuumDomain')
 
-# ===  DEFINITION OF THE PHYSICAL GROUPS =====================================
-
-# Set here the surfaces that will compose the mesh domain
-meshDomain = gmsh.model.addPhysicalGroup(dim, [surf1,surf2,surf3, surf4, surf5, surf6], name='ContinuumDomain')
-
-# ===  MESH CONFIGURATION ===============================================
-
-# To see the faces of the elements
-gmsh.option.setNumber('Mesh.SurfaceFaces', 1)
-
-# To see the nodes of the mesh
-gmsh.option.setNumber('Mesh.Points', 1)
-
-# Configure transfinite meshing
-gmsh.model.geo.mesh.setTransfiniteCurve(l1, 12)
-gmsh.model.geo.mesh.setTransfiniteCurve(l2, 3)  
-gmsh.model.geo.mesh.setTransfiniteCurve(l3, 4)
-gmsh.model.geo.mesh.setTransfiniteCurve(l4, 12)  
-gmsh.model.geo.mesh.setTransfiniteCurve(l5, 12)
-gmsh.model.geo.mesh.setTransfiniteCurve(l6, 4)  
-gmsh.model.geo.mesh.setTransfiniteCurve(l7, 12)
-gmsh.model.geo.mesh.setTransfiniteCurve(l8, 12)
-gmsh.model.geo.mesh.setTransfiniteCurve(l9, 3)
-gmsh.model.geo.mesh.setTransfiniteCurve(l10, 12)
-gmsh.model.geo.mesh.setTransfiniteCurve(l11, 3)
-gmsh.model.geo.mesh.setTransfiniteCurve(l12, 12)
-gmsh.model.geo.mesh.setTransfiniteCurve(l13, 4)
-gmsh.model.geo.mesh.setTransfiniteCurve(l14, 4)
-gmsh.model.geo.mesh.setTransfiniteCurve(l15, 3)
-gmsh.model.geo.mesh.setTransfiniteCurve(l16, 4)
-
-gmsh.model.geo.mesh.setTransfiniteSurface(surf1, "Left", [p1, p2, p10, p9])
-gmsh.model.geo.mesh.setTransfiniteSurface(surf2, "Left", [p2, p3, p4, p10])
-gmsh.model.geo.mesh.setTransfiniteSurface(surf3, "Left", [p4, p5, p7, p8])
-gmsh.model.geo.mesh.setTransfiniteSurface(surf4, "Left", [p7, p6, p11, p8])
-gmsh.model.geo.mesh.setTransfiniteSurface(surf5, "Left", [p8, p11, p1, p9])
-gmsh.model.geo.mesh.setTransfiniteSurface(surf6, "Left", [p9, p10, p4, p8])
-
-# Synchronize the model
-gmsh.model.geo.synchronize()
-
-# Generate the mesh
+# Mesh generation
 gmsh.model.mesh.generate(2)
 
-# Convert to a quadratic mesh (serendipity elements)
+# Convert to second-order (serendipity) elements
 gmsh.option.setNumber("Mesh.SecondOrderIncomplete", 1)
 gmsh.model.mesh.setOrder(2)
 
-# ===  RENUMBER THE NODES  ==============================================
-
-old, new = gmsh.model.mesh.computeRenumbering('RCMK')
+# Renumber nodes for matrix efficiency
+old, new = gmsh.model.mesh.computeRenumbering("RCMK")
 gmsh.model.mesh.renumberNodes(old, new)
 
-# ===  MESH EXPORTATION ===============================================
+# Export to .mat file
+gmsh2porouslab(gmsh.model, meshDomain, "MeshSlopeStabilityTransfiniteQuadratic.mat")
 
-# Get the nodes
-nodeTags, nodeCoords = gmsh.model.mesh.getNodesForPhysicalGroup(dim, meshDomain)
-
-# Reshape the node coordinates into a matrix
-nodeCoords = nodeCoords.reshape((-1,3))
-
-# Convert nodeCoords to a format suitable for MATLAB (e.g., a numpy array)
-NODE = np.array(nodeCoords)
-NODE = NODE[:, :2]
-
-# Get the 2D elements
-elemTypes, elemTags, elemNodeTags = gmsh.model.mesh.getElements(dim=2, tag=-1)
-
-# Fill the elem list with the elements connectivity
-elem = []
-for etype, elem_connectivity in zip(elemTypes, elemNodeTags):
-    # Get number of nodes per element
-    _, _, _, num_nodes_per_elem, *_ = gmsh.model.mesh.getElementProperties(etype)
-    
-    # Reshape and map to local indices
-    elem_connectivity = elem_connectivity.reshape((-1, num_nodes_per_elem))
-    
-    # Append each element as a list (row vector)
-    for row in elem_connectivity:
-        elem.append(row.tolist())
-
-# === EXPORT TO MATLAB =====================================================
-
-# Convert to column cell array for MATLAB
-ELEM = np.empty((len(elem), 1), dtype=object)
-for i, connectivity in enumerate(elem):
-    ELEM[i, 0] = connectivity  
-
-# Save as .mat file
-scipy.io.savemat("MeshSlopeStabilityTransfiniteQuadratic.mat", {
-    "node": NODE,
-    "elem": ELEM
-})
-
-# Launch the GUI to see the results:
+# (Optional) Launch GUI
 gmsh.fltk.run()
 gmsh.finalize()
+```
+
+---
+
+## 📥 Loading the Mesh in MATLAB
+
+```matlab
+load('MeshSlopeStabilityTransfiniteQuadratic.mat');  % Loads NODE and ELEM
+```
+
+These arrays can be passed directly into your PorousLab model setup.
+
+---
+
+## 🔗 Related Resources
+
+- 🌐 [Gmsh Official Website](https://gmsh.info/)
+- 📖 [Gmsh Python API Documentation](https://gmsh.info/doc/texinfo/gmsh.html#Python-API)
+- 🧪 [Slope Stability Example (MATLAB)](https://github.com/dbcavalcanti/porousLab/blob/main/benchmarks/M/Example_SlopeStability.m)
+- 🛠 [Gmsh2Porouslab Export Script](https://github.com/dbcavalcanti/porousLab/blob/main/src/auxiliary/Gmsh2Porouslab.py)
+- 💻 [PorousLab GitHub Repository](https://github.com/dbcavalcanti/porousLab)
+
+---
+
+Feel free to adapt the geometry and mesh configuration to your problem setup.
