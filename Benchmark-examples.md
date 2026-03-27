@@ -48,7 +48,7 @@ This benchmark verifies the elastoplastic implementation with the classical stri
 
 1. Create the mechanical model, generate a warped regular mesh, convert it to quadratic elements, and resequence the nodes before assembly.
 
-**Listing 1.1 - Model and mesh**
+**Model and mesh**
 
 ```matlab
 %% MODEL
@@ -64,7 +64,7 @@ mdl.resequenceNodes();
 
 2. Define the porous medium with a Drucker-Prager constitutive law. The same example can also be run with Mohr-Coulomb, as discussed in the paper.
 
-**Listing 1.2 - Material**
+**Material**
 
 ```matlab
 %% MATERIALS
@@ -82,7 +82,7 @@ mdl.setMaterial(rock);
 
 3. Constrain the lateral and bottom boundaries, then compute Prandtl's limit pressure and apply it over the footing width.
 
-**Listing 1.3 - Boundary and initial conditions**
+**Boundary and initial conditions**
 
 ```matlab
 %% DIRICHLET BOUNDARY CONDITIONS
@@ -100,7 +100,7 @@ mdl.addLoadAtBorder('top', 2, -Plim, [0.0, 0.5]);
 
 4. Run a nonlinear quasi-static analysis with generalized displacement control, monitor the top-left vertical displacement, and post-process the load curve and the plastic strain magnitude.
 
-**Listing 1.4 - Process and post-processing**
+**Process and post-processing**
 
 ```matlab
 %% PROCESS
@@ -171,7 +171,7 @@ This example uses the `M` physics to assess stress changes produced by reservoir
 
 1. Create the mechanical model, activate pore-pressure loading, and generate the structured mesh.
 
-**Listing 2.1 - Model and mesh**
+**Model and mesh**
 
 ```matlab
 %% MODEL
@@ -188,7 +188,7 @@ mdl.setMesh(node, elem);
 
 2. Define a linear elastic continuum.
 
-**Listing 2.2 - Material**
+**Material**
 
 ```matlab
 %% MATERIALS
@@ -201,7 +201,7 @@ mdl.setMaterial(rock);
 
 3. Impose displacement constraints, apply the top compressive load, and initialize the nodal pore-pressure field.
 
-**Listing 2.3 - Boundary and initial conditions**
+**Boundary and initial conditions**
 
 ```matlab
 %% BOUNDARY CONDITIONS
@@ -218,7 +218,7 @@ mdl.setPorePressureField(P);
 
 4. Define the fault as a pre-existing embedded discontinuity with elastic cohesive behavior and the EFEM options used in the paper.
 
-**Listing 2.4 - Discontinuity**
+**Discontinuity**
 
 ```matlab
 %% DISCONTINUITIES
@@ -237,7 +237,7 @@ mdl.addPreExistingDiscontinuities(fault);
 
 5. Run a first linear analysis to recover the in-situ state, reset displacements, increase pressure only inside the reservoir layer, solve again, and post-process both continuum stresses and fault tractions.
 
-**Listing 2.5 - Process**
+**Process**
 
 ```matlab
 %% PROCESS
@@ -254,7 +254,7 @@ mdl.setPorePressureField(P);
 anl.run(mdl);
 ```
 
-**Listing 2.6 - Post-processing**
+**Post-processing**
 
 ```matlab
 %% POST-PROCESS
@@ -319,7 +319,7 @@ This benchmark solves steady single-phase seepage beneath a gravity dam with thr
 
 1. Create the single-phase flow model and generate the structured mesh.
 
-**Listing 3.1 - Model and mesh**
+**Model and mesh**
 
 ```matlab
 %% MODEL
@@ -335,7 +335,7 @@ mdl.setMesh(node, elem);
 
 2. Define the fluid and the porous medium.
 
-**Listing 3.2 - Material**
+**Material**
 
 ```matlab
 %% MATERIALS
@@ -350,7 +350,7 @@ mdl.setMaterial(rock, water);
 
 3. Prescribe the pore pressure associated with the water table on the top boundary; all other boundaries remain no-flow.
 
-**Listing 3.3 - Boundary and initial conditions**
+**Boundary and initial conditions**
 
 ```matlab
 %% BOUNDARY CONDITIONS
@@ -360,7 +360,7 @@ mdl.setPressureDirichletBCAtBorder('top',  60.0e3, [12.0, 24.0]);
 
 4. Generate either a parallel or a random discontinuity set, assign the fracture aperture, and add the discontinuities to the model.
 
-**Listing 3.4 - Discontinuities**
+**Discontinuities**
 
 ```matlab
 %% DISCONTINUITIES
@@ -385,7 +385,7 @@ mdl.addPreExistingDiscontinuities(fractures);
 
 5. Run a linear analysis to obtain the steady state and post-process the pressure field and the pressure profile along the segment at `y = 3 m`.
 
-**Listing 3.5 - Process and post-processing**
+**Process and post-processing**
 
 ```matlab
 %% PROCESS
@@ -454,7 +454,7 @@ This benchmark follows the semi-analytical problem proposed by Wijesinghe for fl
 
 1. Create the hydro-mechanical model and generate a structured mesh with refinement toward the embedded fracture.
 
-**Listing 4.1 - Model and mesh**
+**Model and mesh**
 
 ```matlab
 %% MODEL
@@ -467,7 +467,7 @@ mdl.setMesh(node, elem);
 
 2. Define the fluid and the elastic porous medium.
 
-**Listing 4.2 - Material**
+**Material**
 
 ```matlab
 %% MATERIALS
@@ -484,7 +484,7 @@ mdl.setMaterial(rock, water);
 
 3. Fix the base, constrain the lateral boundaries in the normal direction, apply the top traction, and initialize the pore-pressure field.
 
-**Listing 4.3 - Boundary conditions**
+**Boundary conditions**
 
 ```matlab
 %% BOUNDARY AND INITIAL CONDITIONS
@@ -498,7 +498,7 @@ mdl.setPressureDirichletBCAtDomain(11.0e6);
 
 4. Insert the horizontal fracture as a pre-existing discontinuity and assign its hydraulic and mechanical properties.
 
-**Listing 4.4 - Discontinuity**
+**Discontinuity**
 
 ```matlab
 %% DISCONTINUITY
@@ -517,7 +517,7 @@ mdl.addPreExistingDiscontinuities(fracture);
 
 5. Run the problem in two stages: first initialize the in-situ state, then reset the pressure boundary conditions, impose injection at the left fracture mouth, allow aperture updates, and advance the transient response.
 
-**Listing 4.5 - Process**
+**Process**
 
 ```matlab
 %% PROCESS
@@ -541,7 +541,7 @@ anl.setUpTransientSolver(0.0, 0.01, 500.0, 1.0, 0.0001, true);
 anl.run(mdl);
 ```
 
-**Listing 4.6 - Post-processing**
+**Post-processing**
 
 ```matlab
 %% POST-PROCESS
@@ -598,7 +598,7 @@ This benchmark verifies the two-phase formulation with the McWhorter-Sunada infi
 
 1. Create the two-phase flow model and generate the structured mesh.
 
-**Listing 5.1 - Model and mesh**
+**Model and mesh**
 
 ```matlab
 %% MODEL
@@ -611,7 +611,7 @@ mdl.setMesh(node, elem);
 
 2. Define water, gas, and the porous medium with Brooks-Corey relative permeabilities and capillary pressure.
 
-**Listing 5.2 - Material**
+**Material**
 
 ```matlab
 %% MATERIALS
@@ -635,7 +635,7 @@ mdl.setMaterial(rock, water, gas);
 
 3. Convert the target saturation data into liquid pressure using the capillary-pressure law, then apply the left boundary and initial conditions.
 
-**Listing 5.3 - Boundary and initial conditions**
+**Boundary and initial conditions**
 
 ```matlab
 %% BOUNDARY AND INITIAL CONDITIONS
@@ -650,7 +650,7 @@ mdl.setInitialGasPressureAtDomain(1.0e5);
 
 4. Run a transient Newton solve with adaptive time stepping and post-process the saturation profile along the bottom boundary.
 
-**Listing 5.4 - Process and post-processing**
+**Process and post-processing**
 
 ```matlab
 %% PROCESS
@@ -718,7 +718,7 @@ This benchmark verifies the coupled two-phase flow and deformation implementatio
 
 1. Create the coupled `H2M` model, activate gravity, and discretize the vertical column with a structured mesh.
 
-**Listing 6.1 - Model and mesh**
+**Model and mesh**
 
 ```matlab
 %% MODEL
@@ -735,7 +735,7 @@ mdl.setMesh(node, elem);
 
 2. Define the nearly incompressible water, the ideal gas, and the porous medium with Liakopoulos and Brooks-Corey laws.
 
-**Listing 6.2 - Material**
+**Material**
 
 ```matlab
 %% MATERIALS
@@ -766,7 +766,7 @@ mdl.setMaterial(rock, water, gas);
 
 3. Apply displacement, liquid-pressure, and gas-pressure boundary conditions. Then call `preComputations()` before assigning the initial stress state at each integration point.
 
-**Listing 6.3 - Boundary and initial conditions**
+**Boundary and initial conditions**
 
 ```matlab
 %% BOUNDARY AND INITIAL CONDITIONS
@@ -792,7 +792,7 @@ end
 
 4. Run the transient Newton solve, scale the linear system, and extract profiles along the vertical centerline for the key fields used in the paper.
 
-**Listing 6.4 - Process and post-processing**
+**Process and post-processing**
 
 ```matlab
 %% PROCESS
