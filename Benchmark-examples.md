@@ -1,5 +1,7 @@
 # Benchmark Examples
 
+To showcase the capabilities and practical use of the PorousLab framework, a set of solved example problems is included. These examples show how simulations can be configured, executed, and visualized for different physical processes and scenarios, while emphasizing key aspects of the framework such as its modular model definition, treatment of embedded discontinuities, and support for multiphysics coupling.
+
 > Unit note: PorousLab does not enforce a unit system. The values below are meaningful only when a consistent set of units is adopted.
 
 **Contents**
@@ -18,7 +20,7 @@
 
 Script: [example_m_strip_footing.m](https://github.com/dbcavalcanti/porousLab/blob/main/examples/M/example_m_strip_footing.m)
 
-This benchmark verifies the elastoplastic implementation with the classical strip-footing problem in plane strain. The soil is weightless, and a rigid footing applies a uniform vertical pressure over a finite width at the ground surface.
+This example is a good entry point if you want to become familiar with the mechanical workflow in PorousLab. It verifies the elastoplastic implementation with the classical strip-footing problem in plane strain, where a rigid footing applies a uniform vertical pressure over a finite width at the ground surface. The soil is assumed to be weightless, so the response is controlled mainly by the constitutive model, the applied load, and the prescribed boundary conditions.
 
 <p align="center">
   <img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/benchmarks/stripFooting_geom.svg" width="360" />
@@ -26,29 +28,65 @@ This benchmark verifies the elastoplastic implementation with the classical stri
 
 *Geometry and boundary conditions for the strip-footing problem.*
 
-### Parameters
+### Parameter tables
 
-| Category | Parameter | Value |
-| --- | --- | --- |
-| Geometry | Domain size | 5 x 5 m |
-| Mesh | Base mesh | 30 x 30 linear quadrilaterals |
-| Mesh | Final interpolation | Quadratic elements |
-| Model | Integration order | 2 |
-| Material | Constitutive law | Drucker-Prager |
-| Material | Young modulus | 1.0e7 kPa |
-| Material | Poisson ratio | 0.48 |
-| Material | Cohesion | 490 kPa |
-| Material | Friction angle | 20 deg |
-| Material | Dilation angle | 20 deg |
-| Material | Mohr-Coulomb matching | `planestrain` |
-| Load | Footing pressure | Prandtl limit pressure over `0 <= x <= 0.5 m` |
-| Analysis | Solver | `Anl_NonlinearQuasiStatic('GeneralizedDisplacement')` |
+The tables below summarize the main quantities used to define the model, grouped by their role in the setup. This organization helps connect the physical description of the problem with the corresponding PorousLab objects, properties, and setup calls used in the script.
+
+#### Model and mesh
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Domain width | `5.0 m` | `regularMesh` | `Lx` |
+| Domain height | `5.0 m` | `regularMesh` | `Ly` |
+| Elements along x | `30` | `regularMesh` | `nx` |
+| Elements along y | `30` | `regularMesh` | `ny` |
+| Base element type | `ISOQ4` | `regularMesh` | `elemType` |
+| Mesh warp controls near the footing | `0.1, 0.92, 1.0, 0.7` | `regularMesh` | trailing warp arguments |
+| Final interpolation | Quadratic elements | `convertToQuadraticMesh` | mesh conversion call |
+| Integration order | `2` | `Model_M` | `mdl.intOrder` |
+
+#### Material parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Constitutive law | `druckerPrager` | `PorousMedia` | `rock.mechanical` |
+| Young modulus | `1.0e7 kPa` | `PorousMedia` | `rock.Young` |
+| Poisson ratio | `0.48` | `PorousMedia` | `rock.nu` |
+| Cohesion | `490.0 kPa` | `PorousMedia` | `rock.cohesion` |
+| Friction angle | `20.0*pi/180 rad` | `PorousMedia` | `rock.frictionAngle` |
+| Dilation angle | `20.0*pi/180 rad` | `PorousMedia` | `rock.dilationAngle` |
+| Mohr-Coulomb matching mode | `planestrain` | `PorousMedia` | `rock.MCmatch` |
+
+#### Boundary and loading parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Left boundary displacement | `[0.0, NaN]` | `Model_M` | `mdl.setDisplacementDirichletBCAtBorder('left', ...)` |
+| Right boundary displacement | `[0.0, NaN]` | `Model_M` | `mdl.setDisplacementDirichletBCAtBorder('right', ...)` |
+| Bottom boundary displacement | `[NaN, 0.0]` | `Model_M` | `mdl.setDisplacementDirichletBCAtBorder('bottom', ...)` |
+| Footing load interval | `[0.0, 0.5] m` | `Model_M` | `mdl.addLoadAtBorder('top', 2, -Plim, [0.0, 0.5])` |
+| Applied footing pressure | `-Plim`, computed from Prandtl's solution | `Model_M` | `mdl.addLoadAtBorder(...)` |
+
+#### Analysis parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Solver | `GeneralizedDisplacement` | `Anl_NonlinearQuasiStatic` | constructor argument |
+| Adaptive step control | `true` | `Anl_NonlinearQuasiStatic` | `anl.adjustStep` |
+| Initial increment | `1.0` | `Anl_NonlinearQuasiStatic` | `anl.increment` |
+| Maximum increment | `10.0` | `Anl_NonlinearQuasiStatic` | `anl.max_increment` |
+| Maximum load ratio | `100.0` | `Anl_NonlinearQuasiStatic` | `anl.max_lratio` |
+| Maximum number of steps | `300` | `Anl_NonlinearQuasiStatic` | `anl.max_step` |
+| Maximum number of iterations | `300` | `Anl_NonlinearQuasiStatic` | `anl.max_iter` |
+| Target number of iterations | `7` | `Anl_NonlinearQuasiStatic` | `anl.trg_iter` |
+| Convergence tolerance | `1.0e-4` | `Anl_NonlinearQuasiStatic` | `anl.tol` |
+| Monitored degree of freedom | top-left node, vertical dof `2` | `Anl_NonlinearQuasiStatic` | `anl.setPlotDof(ndId, 2)` |
 
 ### Step-by-step
 
-1. Create the mechanical model, generate a warped regular mesh, convert it to quadratic elements, and resequence the nodes before assembly.
+1. Start by creating a mechanical model and generating the mesh. The domain is discretized with a regular quadrilateral mesh, which is then converted to quadratic elements. In this example, the mesh spacing is slightly warped so that the discretization becomes denser close to the footing, where stronger stress and strain gradients are expected. Finally, the nodes are resequenced before assembly to reduce matrix bandwidth and improve computational efficiency.
 
-**Model and mesh**
+**Listing 1.1 - Model and mesh**
 
 ```matlab
 %% MODEL
@@ -62,9 +100,9 @@ mdl.setMesh(node, elem);
 mdl.resequenceNodes();
 ```
 
-2. Define the porous medium with a Drucker-Prager constitutive law. The same example can also be run with Mohr-Coulomb, as discussed in the paper.
+2. Define the material of the continuum. Here the soil is modeled with a Drucker-Prager elastoplastic law, which provides a smooth approximation of Mohr-Coulomb-type frictional behavior. In practical terms, this means the model can represent yielding governed by cohesion and friction while remaining convenient for nonlinear solution procedures. The script shown below assigns the stiffness and strength parameters directly to the `rock` object before attaching it to the model.
 
-**Material**
+**Listing 1.2 - Material**
 
 ```matlab
 %% MATERIALS
@@ -80,9 +118,19 @@ rock.MCmatch       = "planestrain";
 mdl.setMaterial(rock);
 ```
 
-3. Constrain the lateral and bottom boundaries, then compute Prandtl's limit pressure and apply it over the footing width.
+3. Apply the boundary conditions and define the footing load. The left and right boundaries are constrained in the horizontal direction, while the bottom boundary is constrained in the vertical direction. The load applied below the footing is taken from Prandtl's classical bearing-capacity solution. In the script, the limit pressure is obtained from the bearing-capacity factors
 
-**Boundary and initial conditions**
+\begin{equation}
+\begin{aligned}
+N_q &= e^{\pi \tan \varphi} \tan^2\left(\frac{\pi}{4} + \frac{\varphi}{2}\right), \\
+N_c &= \left(N_q - 1\right)\cot \varphi, \\
+P_{\mathrm{lim}} &= c \, N_c,
+\end{aligned}
+\end{equation}
+
+where $\varphi$ is the friction angle and $c$ is the cohesion. Once this value is computed, the corresponding uniform pressure is applied over the interval `0 <= x <= 0.5 m` at the top boundary.
+
+**Listing 1.3 - Boundary and initial conditions**
 
 ```matlab
 %% DIRICHLET BOUNDARY CONDITIONS
@@ -98,9 +146,9 @@ Plim = rock.cohesion * Nc;
 mdl.addLoadAtBorder('top', 2, -Plim, [0.0, 0.5]);
 ```
 
-4. Run a nonlinear quasi-static analysis with generalized displacement control, monitor the top-left vertical displacement, and post-process the load curve and the plastic strain magnitude.
+4. Configure and run the nonlinear analysis. A quasi-static solution is performed with generalized displacement control, which is especially useful in problems that approach collapse because it helps the solver continue tracing the equilibrium path even after the structural stiffness starts to degrade. The monitored degree of freedom is the vertical displacement of the node closest to the top-left corner. After the solution is complete, the script plots both the load-displacement curve and the plastic strain magnitude so that the global response and the localized failure mechanism can be examined together.
 
-**Process and post-processing**
+**Listing 1.4 - Process and post-processing**
 
 ```matlab
 %% PROCESS
@@ -125,7 +173,7 @@ mdl.plotField('PEMAG', [0.0, 0.01]);
 
 ### Results
 
-The final plastic strain magnitude shows the expected collapse mechanism, and the load-displacement response converges to the limit pressure predicted by Prandtl's solution.
+The results illustrate two complementary aspects of the benchmark. The plastic strain magnitude reveals the expected failure mechanism beneath the footing, while the load-displacement curve shows the progressive approach to collapse. Taken together, these results confirm that the numerical solution converges to the limit pressure predicted by Prandtl's solution and that the elastoplastic response is being captured in a consistent and physically meaningful way.
 
 <p align="center">
   <img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/benchmarks/stripFooting_pemag_mc.svg" width="48%" />
@@ -140,7 +188,7 @@ The final plastic strain magnitude shows the expected collapse mechanism, and th
 
 Script: [example_m_pressurized_reservoir_fault.m](https://github.com/dbcavalcanti/porousLab/blob/main/examples/M/example_m_pressurized_reservoir_fault.m)
 
-This example uses the `M` physics to assess stress changes produced by reservoir pressurization in the presence of a fault. The model starts from an initial pore pressure `P0 = 35 MPa`, and a reservoir overpressure `Delta P = 20 MPa` is applied afterward.
+This benchmark assesses the stress changes caused by reservoir pressurization in the presence of a fault using the `M` physics. The model starts from an initial pore pressure `P0 = 35 MPa`, and a reservoir overpressure `Delta P = 20 MPa` is then applied.
 
 <p align="center">
   <img src="https://github.com/dbcavalcanti/porousLab/blob/main/docs/figures/benchmarks/ex_pressurizedReservoir_fault_geom.svg" width="420" />
@@ -148,30 +196,63 @@ This example uses the `M` physics to assess stress changes produced by reservoir
 
 *Geometry and boundary conditions for the pressurized-reservoir fault problem.*
 
-### Parameters
+### Parameter tables
 
-| Category | Parameter | Value |
-| --- | --- | --- |
-| Geometry | Domain size | 4000 x 1000 m |
-| Mesh | Structured mesh | 60 x 60 linear quadrilaterals |
-| Model | Pore-pressure coupling | `mdl.addPorePressure = true` |
-| Continuum | Young modulus | 11868.0e6 Pa |
-| Continuum | Poisson ratio | 0.29 |
-| Boundary load | Top compressive load | 70 MPa |
-| Initial state | Initial pore pressure | 35 MPa |
-| Reservoir perturbation | Pressure increment | 20 MPa |
-| Fault | End points | `[1711.325, 0.0]` to `[2288.675, 1000.0]` |
-| Fault | Cohesive law | Elastic |
-| Fault | Normal stiffness | 1.0e15 Pa/m |
-| Fault | Shear stiffness | `kn * (1 - 2*nu)/(2*(1 - nu))` |
-| Embedded options | Condense enriched dofs | `false` |
-| Embedded options | Symmetric SDA EFEM | `false` |
+#### Model and mesh
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Domain width | `4000.0 m` | `regularMesh` | `Lx` |
+| Domain height | `1000.0 m` | `regularMesh` | `Ly` |
+| Elements along x | `60` | `regularMesh` | `nx` |
+| Elements along y | `60` | `regularMesh` | `ny` |
+| Base element type | `ISOQ4` | `regularMesh` | `elemType` |
+| Mesh warp controls | `0.5, 0.7, 0.5, 0.8` | `regularMesh` | trailing warp arguments |
+| External pore-pressure contribution | `true` | `Model_M` | `mdl.addPorePressure` |
+
+#### Material parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Young modulus | `11868.0e6 Pa` | `PorousMedia` | `rock.Young` |
+| Poisson ratio | `0.29` | `PorousMedia` | `rock.nu` |
+
+#### Boundary and loading parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Left boundary displacement | `[0.0, NaN]` | `Model_M` | `mdl.setDisplacementDirichletBCAtBorder('left', ...)` |
+| Right boundary displacement | `[0.0, NaN]` | `Model_M` | `mdl.setDisplacementDirichletBCAtBorder('right', ...)` |
+| Bottom boundary displacement | `[NaN, 0.0]` | `Model_M` | `mdl.setDisplacementDirichletBCAtBorder('bottom', ...)` |
+| Top compressive load | `-70.0e6 Pa` | `Model_M` | `mdl.addLoadAtBorder('top', 2, -70.0e6)` |
+| Initial pore pressure | `35.0e6 Pa` | `Model_M` | `mdl.setPorePressureField(P)` |
+| Reservoir pressure increment | `+20.0e6 Pa` | local pore-pressure vector | `P(reservoir == 1) = P0 + 20.0e6` |
+| Reservoir layer bounds | `350.0 m <= y <= 650.0 m` | `isInsideRectangle` | rectangle corners |
+
+#### Discontinuity parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Fault geometry | `[1711.325, 0.0]` to `[2288.675, 1000.0]` | `Discontinuity` | constructor polyline `Xd` |
+| Cohesive law | `elastic` | `Discontinuity` | `fault.cohesiveLaw` |
+| Normal stiffness | `1.0e15 Pa/m` | `Discontinuity` | `fault.normalStiffness` |
+| Shear stiffness | `kn * (1 - 2*nu)/(2*(1 - nu))` | `Discontinuity` | `fault.shearStiffness` |
+| Condensation of enriched dofs | `false` | `Model_M` | `mdl.condenseEnrDofs` |
+| Symmetric SDA EFEM | `false` | `Model_M` | `mdl.symmetricSDAEFEM` |
+
+#### Analysis parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Solver | `linear analysis` | `Anl_Linear` | constructor |
+| Solution stages | in-situ initialization plus reservoir pressurization update | `Anl_Linear` | `anl.run(mdl)` |
+| Displacement reset between stages | `true` | `Model_M` | `mdl.resetDisplacements()` |
 
 ### Step-by-step
 
 1. Create the mechanical model, activate pore-pressure loading, and generate the structured mesh.
 
-**Model and mesh**
+**Listing 2.1 - Model and mesh**
 
 ```matlab
 %% MODEL
@@ -188,7 +269,7 @@ mdl.setMesh(node, elem);
 
 2. Define a linear elastic continuum.
 
-**Material**
+**Listing 2.2 - Material**
 
 ```matlab
 %% MATERIALS
@@ -201,7 +282,7 @@ mdl.setMaterial(rock);
 
 3. Impose displacement constraints, apply the top compressive load, and initialize the nodal pore-pressure field.
 
-**Boundary and initial conditions**
+**Listing 2.3 - Boundary and initial conditions**
 
 ```matlab
 %% BOUNDARY CONDITIONS
@@ -218,7 +299,7 @@ mdl.setPorePressureField(P);
 
 4. Define the fault as a pre-existing embedded discontinuity with elastic cohesive behavior and the EFEM options used in the paper.
 
-**Discontinuity**
+**Listing 2.4 - Discontinuity**
 
 ```matlab
 %% DISCONTINUITIES
@@ -237,7 +318,7 @@ mdl.addPreExistingDiscontinuities(fault);
 
 5. Run a first linear analysis to recover the in-situ state, reset displacements, increase pressure only inside the reservoir layer, solve again, and post-process both continuum stresses and fault tractions.
 
-**Process**
+**Listing 2.5 - Process**
 
 ```matlab
 %% PROCESS
@@ -254,7 +335,7 @@ mdl.setPorePressureField(P);
 anl.run(mdl);
 ```
 
-**Post-processing**
+**Listing 2.6 - Post-processing**
 
 ```matlab
 %% POST-PROCESS
@@ -297,29 +378,61 @@ This benchmark solves steady single-phase seepage beneath a gravity dam with thr
 
 *Geometry and boundary conditions for the dam-foundation flow example.*
 
-### Parameters
+### Parameter tables
 
-| Category | Parameter | Value |
-| --- | --- | --- |
-| Geometry | Domain size | 24 x 6 m |
-| Mesh | Structured mesh | 48 x 12 linear quadrilaterals |
-| Physics | Model | `Model_H()` |
-| Continuum | Intrinsic permeability | 1.0194e-14 m2 |
-| Continuum | Porosity | 0.3 |
-| Boundary condition | Left top pressure | 120 kPa on `0 <= x <= 8 m` |
-| Boundary condition | Right top pressure | 60 kPa on `12 <= x <= 24 m` |
-| Fractures | Aperture | 1.0e-4 m |
-| Parallel set | Angle | `-pi/4` |
-| Parallel set | Spacing | 1 m |
-| Random set | Number of fractures | 20 |
-| Random set | Minimum fracture length | 1 m |
-| Random set | Seed | 12345 |
+#### Model and mesh
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Domain width | `24.0 m` | `regularMesh` | `Lx` |
+| Domain height | `6.0 m` | `regularMesh` | `Ly` |
+| Elements along x | `48` | `regularMesh` | `nx` |
+| Elements along y | `12` | `regularMesh` | `ny` |
+| Physics model | single-phase flow | `Model_H` | constructor |
+
+#### Material parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Fluid instance | `water` | `Fluid` | constructor |
+| Intrinsic permeability | `1.0194e-14 m2` | `PorousMedia` | `rock.K` |
+| Porosity | `0.3` | `PorousMedia` | `rock.phi` |
+
+#### Boundary and loading parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Left top pressure | `120.0e3 Pa` on `[0.0, 8.0] m` | `Model_H` | `mdl.setPressureDirichletBCAtBorder('top', 120.0e3, [0.0, 8.0])` |
+| Right top pressure | `60.0e3 Pa` on `[12.0, 24.0] m` | `Model_H` | `mdl.setPressureDirichletBCAtBorder('top', 60.0e3, [12.0, 24.0])` |
+
+#### Discontinuity parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Random-number seed | `123` with `twister` generator | `rng` | seed setup call |
+| Parallel-fracture angle | `-pi/4.0 rad` | `generateParallelFractures` | angle argument |
+| Parallel-fracture spacing | `1.0 m` | `generateParallelFractures` | spacing argument |
+| Random-fracture count | `20` | `generateRandomFractures` | `nFractures` argument |
+| Random-fracture minimum length | `1.0 m` | `generateRandomFractures` | minimum-length argument |
+| Random-fracture seed | `12345` | `generateRandomFractures` | `'Seed'` option |
+| Fracture fluid | `water` | `Discontinuity` | `fractures(i).liquidFluid` |
+| Initial aperture | `1.0e-4 m` | `Discontinuity` | `fractures(i).initialAperture` |
+
+#### Analysis parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Solver | `linear analysis` | `Anl_Linear` | constructor |
+| Solution type | steady-state seepage | `Anl_Linear` | `anl.run(mdl)` |
+| Field output | pore-pressure field | `Model_H` | `mdl.plotField('Pressure')` |
+| Sampling line for profile | from `[0.0, 3.0]` to `[24.0, 3.0]` | `Model_H` | `mdl.plotFieldAlongSegment(...)` |
+| Number of sampling points | `500` | `Model_H` | `mdl.plotFieldAlongSegment(..., 500, 'x')` |
 
 ### Step-by-step
 
 1. Create the single-phase flow model and generate the structured mesh.
 
-**Model and mesh**
+**Listing 3.1 - Model and mesh**
 
 ```matlab
 %% MODEL
@@ -335,7 +448,7 @@ mdl.setMesh(node, elem);
 
 2. Define the fluid and the porous medium.
 
-**Material**
+**Listing 3.2 - Material**
 
 ```matlab
 %% MATERIALS
@@ -350,7 +463,7 @@ mdl.setMaterial(rock, water);
 
 3. Prescribe the pore pressure associated with the water table on the top boundary; all other boundaries remain no-flow.
 
-**Boundary and initial conditions**
+**Listing 3.3 - Boundary and initial conditions**
 
 ```matlab
 %% BOUNDARY CONDITIONS
@@ -360,7 +473,7 @@ mdl.setPressureDirichletBCAtBorder('top',  60.0e3, [12.0, 24.0]);
 
 4. Generate either a parallel or a random discontinuity set, assign the fracture aperture, and add the discontinuities to the model.
 
-**Discontinuities**
+**Listing 3.4 - Discontinuities**
 
 ```matlab
 %% DISCONTINUITIES
@@ -385,7 +498,7 @@ mdl.addPreExistingDiscontinuities(fractures);
 
 5. Run a linear analysis to obtain the steady state and post-process the pressure field and the pressure profile along the segment at `y = 3 m`.
 
-**Process and post-processing**
+**Listing 3.5 - Process and post-processing**
 
 ```matlab
 %% PROCESS
@@ -420,7 +533,7 @@ For the intact case, the solution matches the structured-grid finite-difference 
 
 ## Fluid injection into a single fracture
 
-Source note: no standalone Wijesinghe example script was found under `examples/` in this checkout. The workflow below follows the benchmark listings documented in the paper section bundled in `docs/wiki/pp_porousLab/2_body.tex`.
+Source: the workflow below follows the benchmark listings documented in `docs/wiki/pp_porousLab/2_body.tex`, since no standalone Wijesinghe example is currently available under `examples/` in this checkout.
 
 This benchmark follows the semi-analytical problem proposed by Wijesinghe for fluid injection into a single fracture embedded in an elastic porous medium. The example uses the `HM` physics and updates the fracture aperture during the transient stage.
 
@@ -430,31 +543,68 @@ This benchmark follows the semi-analytical problem proposed by Wijesinghe for fl
 
 *Geometry and boundary conditions for the Wijesinghe problem.*
 
-### Parameters
+### Parameter tables
 
-| Category | Parameter | Value |
-| --- | --- | --- |
-| Geometry | Domain size | 25 x 1 m |
-| Mesh | Structured mesh | 50 x 21 linear quadrilaterals |
-| Continuum | Intrinsic permeability | 1.0e-21 m2 |
-| Continuum | Porosity | 0.001 |
-| Continuum | Young modulus | 60.0e9 Pa |
-| Continuum | Poisson ratio | 0.0 |
-| Boundary load | Top compressive load | 50 MPa |
-| Initial pore pressure | Whole domain | 11.0 MPa |
-| Fracture | Geometry | Horizontal line at `y = 0.5 m` |
-| Fracture | Cohesive law | Elastic |
-| Fracture | Shear stiffness | 100.0e9 Pa/m |
-| Fracture | Normal stiffness | 100.0e9 Pa/m |
-| Fracture | Initial aperture | 1.0e-5 m |
-| Injection stage | Left fracture-mouth pressure | 11.9 MPa |
-| Injection stage | Right boundary pressure | 11.0 MPa |
+#### Model and mesh
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Domain width | `25.0 m` | `regularMesh` | `Lx` |
+| Domain height | `1.0 m` | `regularMesh` | `Ly` |
+| Elements along x | `50` | `regularMesh` | `nx` |
+| Elements along y | `21` | `regularMesh` | `ny` |
+| Base element type | `ISOQ4` | `regularMesh` | `elemType` |
+| Mesh warp controls | `0.0, 0.8, 0.5, 0.95` | `regularMesh` | trailing warp arguments |
+| Physics model | hydro-mechanical | `Model_HM` | constructor |
+
+#### Material parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Fluid instance | `water` | `Fluid` | constructor |
+| Intrinsic permeability | `1.0e-21 m2` | `PorousMedia` | `rock.K` |
+| Porosity | `0.001` | `PorousMedia` | `rock.phi` |
+| Young modulus | `60.0e9 Pa` | `PorousMedia` | `rock.Young` |
+| Poisson ratio | `0.0` | `PorousMedia` | `rock.nu` |
+
+#### Boundary and loading parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Bottom boundary displacement | `[0.0, 0.0]` | `Model_HM` | `mdl.setDisplacementDirichletBCAtBorder('bottom', ...)` |
+| Left boundary displacement | `[0.0, NaN]` | `Model_HM` | `mdl.setDisplacementDirichletBCAtBorder('left', ...)` |
+| Right boundary displacement | `[0.0, NaN]` | `Model_HM` | `mdl.setDisplacementDirichletBCAtBorder('right', ...)` |
+| Top compressive load | `-50.0e6 Pa` | `Model_HM` | `mdl.addLoadAtBorder('top', 2, -50.0e6)` |
+| Initial domain pressure | `11.0e6 Pa` | `Model_HM` | `mdl.setPressureDirichletBCAtDomain(11.0e6)` |
+| Injection pressure at fracture mouth | `11.9e6 Pa` | `Model_HM` | `mdl.setPressureDirichletBCAtNode(i, 11.9e6)` |
+| Right boundary pressure in stage 2 | `11.0e6 Pa` | `Model_HM` | `mdl.setPressureDirichletBCAtBorder('right', 11.0e6)` |
+
+#### Discontinuity parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Fracture geometry | horizontal segment from `[0.0, 0.5]` to `[25.0, 0.5]` | `Discontinuity` | constructor polyline `Xd` |
+| Cohesive law | `elastic` | `Discontinuity` | `fracture.cohesiveLaw` |
+| Shear stiffness | `100.0e9 Pa/m` | `Discontinuity` | `fracture.shearStiffness` |
+| Normal stiffness | `100.0e9 Pa/m` | `Discontinuity` | `fracture.normalStiffness` |
+| Initial aperture | `1.0e-5 m` | `Discontinuity` | `fracture.initialAperture` |
+| Fracture fluid | `water` | `Discontinuity` | `fracture.fluid` |
+| Aperture update during transient stage | `true` | `Model_HM` | `mdl.setUpdateAperture(true)` |
+
+#### Analysis parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Solver | Newton transient analysis | `Anl_Transient` | constructor argument |
+| Stage 1 time range | `ti = 0.0`, `dt = 1.0`, `tf = 1.0` | `Anl_Transient` | `anl.setUpTransientSolver(0.0, 1.0, 1.0)` |
+| Stage 2 time range | `ti = 0.0`, `dt = 0.01`, `tf = 500.0` | `Anl_Transient` | `anl.setUpTransientSolver(...)` |
+| Stage 2 adaptive-step limits | `dtmax = 1.0`, `dtmin = 0.0001`, `adaptStep = true` | `Anl_Transient` | `anl.setUpTransientSolver(..., 1.0, 0.0001, true)` |
 
 ### Step-by-step
 
 1. Create the hydro-mechanical model and generate a structured mesh with refinement toward the embedded fracture.
 
-**Model and mesh**
+**Listing 4.1 - Model and mesh**
 
 ```matlab
 %% MODEL
@@ -467,7 +617,7 @@ mdl.setMesh(node, elem);
 
 2. Define the fluid and the elastic porous medium.
 
-**Material**
+**Listing 4.2 - Material**
 
 ```matlab
 %% MATERIALS
@@ -484,7 +634,7 @@ mdl.setMaterial(rock, water);
 
 3. Fix the base, constrain the lateral boundaries in the normal direction, apply the top traction, and initialize the pore-pressure field.
 
-**Boundary conditions**
+**Listing 4.3 - Boundary conditions**
 
 ```matlab
 %% BOUNDARY AND INITIAL CONDITIONS
@@ -498,7 +648,7 @@ mdl.setPressureDirichletBCAtDomain(11.0e6);
 
 4. Insert the horizontal fracture as a pre-existing discontinuity and assign its hydraulic and mechanical properties.
 
-**Discontinuity**
+**Listing 4.4 - Discontinuity**
 
 ```matlab
 %% DISCONTINUITY
@@ -517,7 +667,7 @@ mdl.addPreExistingDiscontinuities(fracture);
 
 5. Run the problem in two stages: first initialize the in-situ state, then reset the pressure boundary conditions, impose injection at the left fracture mouth, allow aperture updates, and advance the transient response.
 
-**Process**
+**Listing 4.5 - Process**
 
 ```matlab
 %% PROCESS
@@ -541,7 +691,7 @@ anl.setUpTransientSolver(0.0, 0.01, 500.0, 1.0, 0.0001, true);
 anl.run(mdl);
 ```
 
-**Post-processing**
+**Listing 4.6 - Post-processing**
 
 ```matlab
 %% POST-PROCESS
@@ -574,31 +724,57 @@ This benchmark verifies the two-phase formulation with the McWhorter-Sunada infi
 
 *Geometry and boundary conditions for the McWhorter-Sunada problem.*
 
-### Parameters
+### Parameter tables
 
-| Category | Parameter | Value |
-| --- | --- | --- |
-| Geometry | Domain size | 2.6 x 0.5 m |
-| Mesh | Structured mesh | 100 x 1 linear quadrilaterals |
-| Fluid | Gas viscosity | 0.005 Pa s |
-| Continuum | Intrinsic permeability | 1.0e-10 m2 |
-| Continuum | Porosity | 0.15 |
-| Continuum | Residual liquid saturation | 0.02 |
-| Continuum | Residual gas saturation | 0.001 |
-| Continuum | Gas-entry pressure | 5.0e3 Pa |
-| Continuum | Brooks-Corey lambda | 3.0 |
-| Boundary data | Left gas pressure | 1.0e5 Pa |
-| Boundary data | Left liquid saturation | 0.8 |
-| Initial data | Initial gas pressure | 1.0e5 Pa |
-| Initial data | Initial liquid saturation | 0.05 |
-| Analysis | Time span | 1.0e-3 s to 1.0e3 s |
-| Analysis | Adaptive step limits | `dtmax = 5.0`, `dtmin = 1.0e-7` |
+#### Model and mesh
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Domain width | `2.6 m` | `regularMesh` | `Lx` |
+| Domain height | `0.5 m` | `regularMesh` | `Ly` |
+| Elements along x | `100` | `regularMesh` | `nx` |
+| Elements along y | `1` | `regularMesh` | `ny` |
+| Physics model | two-phase flow | `Model_H2` | constructor |
+
+#### Material parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Water instance | `water` | `Fluid` | constructor |
+| Gas viscosity | `0.005 Pa s` | `Fluid` | `gas.mu` |
+| Intrinsic permeability | `1.0e-10 m2` | `PorousMedia` | `rock.K` |
+| Porosity | `0.15` | `PorousMedia` | `rock.phi` |
+| Residual liquid saturation | `0.02` | `PorousMedia` | `rock.Slr` |
+| Residual gas saturation | `0.001` | `PorousMedia` | `rock.Sgr` |
+| Gas-entry pressure | `5.0e3 Pa` | `PorousMedia` | `rock.Pb` |
+| Brooks-Corey lambda | `3.0` | `PorousMedia` | `rock.lambda` |
+| Liquid relative permeability law | `BrooksCorey` | `PorousMedia` | `rock.liqRelPermeability` |
+| Gas relative permeability law | `BrooksCorey` | `PorousMedia` | `rock.gasRelPermeability` |
+| Capillary pressure law | `BrooksCorey` | `PorousMedia` | `rock.capillaryPressure` |
+
+#### Boundary and initial parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Capillary-pressure helper law | `pc(Sl)` from Brooks-Corey relation | local function handle | `pc = @(Sl) ...` |
+| Left gas pressure | `1.0e5 Pa` | `Model_H2` | `mdl.setGasPressureDirichletBCAtBorder('left', 1.0e5)` |
+| Left liquid saturation target | `0.8`, imposed through `p_l = p_g - pc(0.8)` | `Model_H2` | `mdl.setPressureDirichletBCAtBorder('left', 1.0e5 - pc(0.8))` |
+| Initial gas pressure | `1.0e5 Pa` | `Model_H2` | `mdl.setInitialGasPressureAtDomain(1.0e5)` |
+| Initial liquid saturation target | `0.05`, imposed through `p_l = p_g - pc(0.05)` | `Model_H2` | `mdl.setInitialPressureAtDomain(1.0e5 - pc(0.05))` |
+
+#### Analysis parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Solver | Newton transient analysis | `Anl_Transient` | constructor argument |
+| Time range | `ti = 1.0e-3`, `dt = 1.0e-3`, `tf = 1.0e3` | `Anl_Transient` | `anl.setUpTransientSolver(...)` |
+| Adaptive-step limits | `dtmax = 5.0`, `dtmin = 1.0e-7`, `adaptStep = true` | `Anl_Transient` | `anl.setUpTransientSolver(..., 5.0, 1.0e-7, true)` |
 
 ### Step-by-step
 
 1. Create the two-phase flow model and generate the structured mesh.
 
-**Model and mesh**
+**Listing 5.1 - Model and mesh**
 
 ```matlab
 %% MODEL
@@ -611,7 +787,7 @@ mdl.setMesh(node, elem);
 
 2. Define water, gas, and the porous medium with Brooks-Corey relative permeabilities and capillary pressure.
 
-**Material**
+**Listing 5.2 - Material**
 
 ```matlab
 %% MATERIALS
@@ -635,7 +811,7 @@ mdl.setMaterial(rock, water, gas);
 
 3. Convert the target saturation data into liquid pressure using the capillary-pressure law, then apply the left boundary and initial conditions.
 
-**Boundary and initial conditions**
+**Listing 5.3 - Boundary and initial conditions**
 
 ```matlab
 %% BOUNDARY AND INITIAL CONDITIONS
@@ -650,7 +826,7 @@ mdl.setInitialGasPressureAtDomain(1.0e5);
 
 4. Run a transient Newton solve with adaptive time stepping and post-process the saturation profile along the bottom boundary.
 
-**Process and post-processing**
+**Listing 5.4 - Process and post-processing**
 
 ```matlab
 %% PROCESS
@@ -688,37 +864,69 @@ This benchmark verifies the coupled two-phase flow and deformation implementatio
 
 *Geometry and boundary conditions for the Liakopoulos test.*
 
-### Parameters
+### Parameter tables
 
-| Category | Parameter | Value |
-| --- | --- | --- |
-| Geometry | Domain size | 0.1 x 1.0 m |
-| Mesh | Structured mesh | 1 x 100 linear quadrilaterals |
-| Model | Gravity | `true` |
-| Water | Bulk modulus surrogate | 1.0e25 |
-| Gas | Type | Ideal gas |
-| Gas | Viscosity | 1.8e-5 Pa s |
-| Gas | Molar mass | 0.028949 kg mol^-1 |
-| Gas | Temperature | 300 K |
-| Continuum | Intrinsic permeability | 4.5e-13 m2 |
-| Continuum | Porosity | 0.2975 |
-| Continuum | Solid bulk modulus | 1.0e25 Pa |
-| Continuum | Residual liquid saturation | 0.2 |
-| Continuum | Lambda | 3.0 |
-| Continuum | Young modulus | 1.3e6 Pa |
-| Continuum | Poisson ratio | 0.4 |
-| Continuum | Density | 2000 kg/m3 |
-| Boundary data | Bottom liquid pressure | 101225 Pa |
-| Boundary data | Top and bottom gas pressure | 101325 Pa |
-| Initial stress | Stress tensor components | `[101325; 101325; 0; 0]` Pa |
-| Analysis | Time span | 1.0e-2 s to 3.0e2 s |
-| Analysis | Adaptive step limits | `dtmax = 60.0`, `dtmin = 1.0e-4` |
+#### Model and mesh
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Domain width | `0.1 m` | `regularMesh` | `Lx` |
+| Domain height | `1.0 m` | `regularMesh` | `Ly` |
+| Elements along x | `1` | `regularMesh` | `nx` |
+| Elements along y | `100` | `regularMesh` | `ny` |
+| Gravity activation | `true` | `Model_H2M` | `mdl.gravityOn` |
+
+#### Material parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Water bulk modulus surrogate | `1.0e25` | `Fluid` | `water.K` |
+| Gas type | ideal gas | `IdealGas` | constructor |
+| Gas viscosity | `1.8e-5 Pa s` | `IdealGas` | `gas.mu` |
+| Gas molar mass | `0.028949 kg mol^-1` | `IdealGas` | `gas.M` |
+| Gas temperature | `300 K` | `IdealGas` | `gas.T` |
+| Intrinsic permeability | `4.5e-13 m2` | `PorousMedia` | `rock.K` |
+| Porosity | `0.2975` | `PorousMedia` | `rock.phi` |
+| Solid bulk modulus | `1.0e25 Pa` | `PorousMedia` | `rock.Ks` |
+| Residual liquid saturation | `0.2` | `PorousMedia` | `rock.Slr` |
+| Lambda | `3.0` | `PorousMedia` | `rock.lambda` |
+| Young modulus | `1.3e6 Pa` | `PorousMedia` | `rock.Young` |
+| Poisson ratio | `0.4` | `PorousMedia` | `rock.nu` |
+| Density | `2000.0 kg/m3` | `PorousMedia` | `rock.rho` |
+| Liquid relative permeability law | `Liakopoulos` | `PorousMedia` | `rock.liqRelPermeability` |
+| Gas relative permeability law | `BrooksCorey` | `PorousMedia` | `rock.gasRelPermeability` |
+| Capillary pressure law | `Liakopoulos` | `PorousMedia` | `rock.capillaryPressure` |
+| Minimum gas relative permeability | `1.0e-4` | `PorousMedia` | `rock.setMinGasRelPermeability(1.0e-4)` |
+
+#### Boundary and initial parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Bottom boundary displacement | `[NaN, 0.0]` | `Model_H2M` | `mdl.setDisplacementDirichletBCAtBorder('bottom', ...)` |
+| Left boundary displacement | `[0.0, NaN]` | `Model_H2M` | `mdl.setDisplacementDirichletBCAtBorder('left', ...)` |
+| Right boundary displacement | `[0.0, NaN]` | `Model_H2M` | `mdl.setDisplacementDirichletBCAtBorder('right', ...)` |
+| Bottom liquid pressure | `101225.0 Pa` | `Model_H2M` | `mdl.setPressureDirichletBCAtBorder('bottom', 101225.0)` |
+| Initial liquid pressure | `101225.0 Pa` | `Model_H2M` | `mdl.setInitialPressureAtDomain(101225.0)` |
+| Top gas pressure | `101325.0 Pa` | `Model_H2M` | `mdl.setGasPressureDirichletBCAtBorder('top', 101325.0)` |
+| Bottom gas pressure | `101325.0 Pa` | `Model_H2M` | `mdl.setGasPressureDirichletBCAtBorder('bottom', 101325.0)` |
+| Initial gas pressure | `101325.0 Pa` | `Model_H2M` | `mdl.setInitialGasPressureAtDomain(101325.0)` |
+| Initial stress tensor | `[101325; 101325; 0.0; 0.0] Pa` | integration point state | `elem.intPoint(i).stressOld` |
+
+#### Analysis parameters
+
+| Parameter | Value | Object class | Object field / setup API |
+| --- | --- | --- | --- |
+| Solver | Newton transient analysis | `Anl_Transient` | constructor argument |
+| Time range | `ti = 1.0e-2`, `dt = 1.0e-2`, `tf = 3.0e2` | `Anl_Transient` | `anl.setUpTransientSolver(...)` |
+| Adaptive-step limits | `dtmax = 60.0`, `dtmin = 1.0e-4`, `adaptStep = true` | `Anl_Transient` | `anl.setUpTransientSolver(..., 60.0, 1.0e-4, true)` |
+| Linear-system scaling | `true` | `Anl_Transient` | `anl.setScaleLinearSystem(true)` |
+| Maximum Newton iterations | `15` | `Anl_Transient` | `anl.maxIter` |
 
 ### Step-by-step
 
 1. Create the coupled `H2M` model, activate gravity, and discretize the vertical column with a structured mesh.
 
-**Model and mesh**
+**Listing 6.1 - Model and mesh**
 
 ```matlab
 %% MODEL
@@ -735,7 +943,7 @@ mdl.setMesh(node, elem);
 
 2. Define the nearly incompressible water, the ideal gas, and the porous medium with Liakopoulos and Brooks-Corey laws.
 
-**Material**
+**Listing 6.2 - Material**
 
 ```matlab
 %% MATERIALS
@@ -766,7 +974,7 @@ mdl.setMaterial(rock, water, gas);
 
 3. Apply displacement, liquid-pressure, and gas-pressure boundary conditions. Then call `preComputations()` before assigning the initial stress state at each integration point.
 
-**Boundary and initial conditions**
+**Listing 6.3 - Boundary and initial conditions**
 
 ```matlab
 %% BOUNDARY AND INITIAL CONDITIONS
@@ -792,7 +1000,7 @@ end
 
 4. Run the transient Newton solve, scale the linear system, and extract profiles along the vertical centerline for the key fields used in the paper.
 
-**Process and post-processing**
+**Listing 6.4 - Process and post-processing**
 
 ```matlab
 %% PROCESS
