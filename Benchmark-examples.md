@@ -45,7 +45,7 @@ mdl.setMesh(node, elem);
 mdl.resequenceNodes();
 ```
 
-**02)** Define the material of the continuum. Here the soil is modeled with a Drucker-Prager elastoplastic law, which provides a smooth approximation of Mohr-Coulomb-type frictional behavior. In practical terms, this means the model can represent yielding governed by cohesion and friction while remaining convenient for nonlinear solution procedures. The script shown below assigns the stiffness and strength parameters directly to the `rock` object before attaching it to the model.
+**02)** Define the material of the continuum. Here the soil is modeled with a Drucker-Prager elastoplastic law, which provides a smooth approximation of Mohr-Coulomb-type frictional behavior. In practical terms, this means the model can represent yielding governed by cohesion and friction while remaining convenient for nonlinear solution procedures. The script shown below assigns the stiffness and strength parameters directly to the `rock` object before attaching it to the model. To use the Mohr-Coulomb plasticity model, the user should use `rock.mechanical = 'mohrCoulomb'`. For these two elastoplastic models, alternative return mapping algorithms are available. They correspond to the implementations presented in Souza Neto et al. [1]. To use them, the user should set `rock.stressIntAlgorithm = ’alternative’`.
 
 #### Material parameters
 > Unit note: PorousLab does not enforce a unit system. The values below are meaningful only when a consistent set of units is adopted.
